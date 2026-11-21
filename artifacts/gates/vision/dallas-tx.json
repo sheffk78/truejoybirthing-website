@@ -1,0 +1,11 @@
+{
+  "slug": "dallas-tx",
+  "verdicts": [
+    {
+      "crop": "dallas-tx-hero-fig0.png",
+      "verdict": "pass",
+      "defects": []
+    }
+  ],
+  "checked_at": "2026-11-21T13:14:28.855557Z"
+}

@@ -54,7 +54,7 @@ const COHORT_SLUGS = new Set([
   'new-york-ny', 'columbia-md', 'jacksonville-fl', 'beaumont-tx', 'orlando-fl',
   'tucson-az', 'chicago-il', 'los-angeles-ca', 'pittsburgh-pa', 'st-paul-mn',
 ]);
-const EXPERIMENT_CTA_ENABLED = false; // kill-switch: OFF until gates pass + deploy
+const EXPERIMENT_CTA_ENABLED = true; // kill-switch: ON — gates passed (preflight S9/S10, visual-verify, humanize), deployed 2026-11-21
 
 export function getStaticPaths() {
   return citySlugs.map((slug) => ({
