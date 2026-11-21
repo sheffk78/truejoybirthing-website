@@ -1,8 +1,24 @@
 ---
-// StickyAppCta.astro — dismissible sticky bottom app CTA, mobile only (birth-plan-template).
-// Shows after scrolling past the hero (40%), hides over #download so it doesn't compete
-// with the PDF button, remembers dismissal for the session.
+// StickyAppCta.astro — dismissible sticky bottom app CTA, mobile only.
+// Used by birth-plan-template.astro (default copy) and city pages (city prop →
+// city-context copy + city_v1_sticky ct token, CTA conversion experiment V1).
+// Shows after scrolling past the hero (40%), hides over #download so it doesn't
+// compete with the PDF button, remembers dismissal for the session.
 import AppStoreButtons from './AppStoreButtons.astro';
+
+interface Props {
+  /** When set, use city-context copy + the city_v1_sticky ct token. */
+  city?: string;
+}
+
+const { city } = Astro.props;
+const heading = city
+  ? `Your ${city} birth plan, all in one place`
+  : 'Build your plan in the free app';
+const sub = city
+  ? "Hospital picks, who's in the room, HSA/FSA notes — save and change them anytime."
+  : 'Your plan, timing, and notes in one place.';
+const ct = city ? 'city_v1_sticky' : 'sticky_mobile';
 ---
 
 <div
@@ -14,10 +30,10 @@ import AppStoreButtons from './AppStoreButtons.astro';
 >
   <div class="flex items-center gap-3">
     <div class="flex-1 min-w-0">
-      <p class="text-sm font-semibold text-tjb-charcoal leading-snug">Build your plan in the free app</p>
-      <p class="text-xs text-tjb-gray leading-snug">Your plan, timing, and notes in one place.</p>
+      <p class="text-sm font-semibold text-tjb-charcoal leading-snug">{heading}</p>
+      <p class="text-xs text-tjb-gray leading-snug">{sub}</p>
     </div>
-    <AppStoreButtons variant="compact" align="left" ct="sticky_mobile" />
+    <AppStoreButtons variant="compact" align="left" ct={ct} />
     <button
       id="sticky-app-cta-dismiss"
       type="button"

@@ -10,6 +10,8 @@
 import Layout from '../../layouts/Layout.astro';
 import CityLeadCaptureForm from '../../components/city/LeadCaptureForm.astro';
 import AppShowcase from '../../components/AppShowcase.astro';
+import AppStoreButtons from '../../components/AppStoreButtons.astro';
+import StickyAppCta from '../../components/StickyAppCta.astro';
 import ContextualCityLinks from '../../components/ContextualCityLinks.astro';
 import { cities, citySlugs, type CityData } from '../../data/cities';
 import { cityVideoEmbeds } from '../../data/video-embeds';
@@ -42,6 +44,18 @@ const cityPipeline: Record<string, CityPipelineEntry> = (() => {
   }
 })();
 
+// ─── CTA conversion experiment (2026-11-21, plan: cta-conversion-experiment) ───
+// 15-city cohort ranked by GSC per-page clicks (SiteGuru, 2026-11-21). The
+// kill-switch EXPERIMENT_CTA_ENABLED gates every cohort CTA variant (V1 sticky,
+// V2 mid-page, V3 hero); set false to revert all cohort pages to the holdout
+// layout. Holdout (non-cohort) slugs are never affected.
+const COHORT_SLUGS = new Set([
+  'dallas-tx', 'columbus-oh', 'houston-tx', 'denver-co', 'seattle-wa',
+  'new-york-ny', 'columbia-md', 'jacksonville-fl', 'beaumont-tx', 'orlando-fl',
+  'tucson-az', 'chicago-il', 'los-angeles-ca', 'pittsburgh-pa', 'st-paul-mn',
+]);
+const EXPERIMENT_CTA_ENABLED = false; // kill-switch: OFF until gates pass + deploy
+
 export function getStaticPaths() {
   return citySlugs.map((slug) => ({
     params: { city: slug },
@@ -50,6 +64,7 @@ export function getStaticPaths() {
 }
 
 const { data, slug } = Astro.props;
+const inCohort = EXPERIMENT_CTA_ENABLED && COHORT_SLUGS.has(slug);
 const {
   city, state, costLow, costHigh, culture,
   heroLocalDetail, hospitalDetails, birthCenterDetails,
@@ -640,7 +655,11 @@ const schema = {
             <p class="mb-6"><span class="inline-flex items-center bg-tjb-rose-50 text-tjb-rose-600 text-sm font-semibold px-3 py-1 rounded-full border border-tjb-rose-200">Birth doula support in {city} starts at ${costLow}</span></p>
           )}
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href={`https://apps.apple.com/us/app/true-joy-birthing/id6760793180?ct=web_city_hero_${slug}`} class="btn-primary text-center">Build Your Birth Plan in the App</a>
+            {inCohort ? (
+              <AppStoreButtons variant="primary" align="left" ct="city_v3_hero" label={`Plan your ${city} birth in the free app`} />
+            ) : (
+              <a href={`https://apps.apple.com/us/app/true-joy-birthing/id6760793180?ct=web_city_hero_${slug}`} class="btn-primary text-center">Build Your Birth Plan in the App</a>
+            )}
             <a href="/birth-plan-template/" class="btn-secondary text-center">Or download the free PDF →</a>
           </div>
           <p class="text-xs text-tjb-gray mt-3">Free · No account needed · Works on iPhone</p>
@@ -708,6 +727,20 @@ const schema = {
       </div>
     </section>
   )}
+
+  {/* ═══ CTA experiment V2: mid-page app CTA after first H2 (cohort only) ═══ */}
+  {inCohort && (
+    <section class="py-10 bg-tjb-cream-50">
+      <div class="max-w-3xl mx-auto px-6">
+        <h2 class="text-2xl font-bold text-tjb-charcoal mb-3" style="font-family: 'Cormorant Garamond', Georgia, serif;">Already found your {city} hospital?</h2>
+        <p class="text-tjb-gray leading-relaxed mb-5">Start the plan where you'll use it — the free app walks you through every section, from who's in the room to pain-management choices.</p>
+        <AppStoreButtons variant="compact" align="left" ct="city_v2_midpage" />
+      </div>
+    </section>
+  )}
+
+  {/* ═══ CTA experiment V1: city-context mobile sticky CTA (cohort only) ═══ */}
+  {inCohort && <StickyAppCta city={city} />}
 
   {/* ═══ E-E-A-T: Reviewer Byline (Google compliance) — matches guide-page author strip ═══ */}
   <div class="bg-white py-6">
@@ -1845,7 +1878,7 @@ const schema = {
         <p class="text-tjb-gray mb-3">The #1 thing {city} moms tell us they wish they'd had? <strong>A clear plan they'd actually thought through</strong>, not just a form, but a process that helped them understand their options before the contractions started.</p>
         <p class="text-tjb-gray mb-5">The free Joyful Birth Plan app walks you through every decision: who's in the room, what happens if things shift, what matters most to you, so you walk in confident. Prefer paper? Download the free PDF template instead.</p>
         <div class="flex flex-col sm:flex-row gap-3 mb-4">
-          <a href="https://apps.apple.com/us/app/true-joy-birthing/id6760793180" class="btn-primary text-center no-underline">
+          <a href={`https://apps.apple.com/us/app/true-joy-birthing/id6760793180?ct=web_city_late_card_${slug}`} class="btn-primary text-center no-underline">
             Build Your Birth Plan in the Free App
           </a>
           <a href="/birth-plan-template/" class="btn-secondary text-center">
