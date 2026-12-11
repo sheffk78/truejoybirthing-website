@@ -27,7 +27,7 @@ Requires: qrcode, pillow, pikepdf, fontTools+brotli (woff2->ttf), qpdf,
 poppler (pdftoppm/pdffonts), opencv-python.
 """
 import hashlib
-import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -73,7 +73,6 @@ def build_stamp_png(ttf_path: Path) -> Image.Image:
     qr.add_data(URL)
     qr.make(fit=True)
     matrix = qr.get_matrix()  # rows incl. quiet zone
-    mod = qr_px / len(matrix)
     base = Image.new('L', (len(matrix), len(matrix)), 255)
     px = base.load()
     for r, row in enumerate(matrix):
@@ -116,11 +115,12 @@ def build_stamp_pdf(stamp_png: Image.Image, out_path: Path) -> None:
     No fonts, no text operators — the caption lives inside the raster.
     """
     w_px, h_px = stamp_png.size
-    # Place raster: PDF cm maps unit square to (w,h) pt at (x0,y0); raster top
-    # row must land at the TOP of the stamp rect (PDF images draw bottom-up;
-    # our raster is authored top-down -> flip the pixel rows once here).
-    flipped = stamp_png.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-    rgb_f, alpha_f = split_rgba(flipped)
+    # PDF paints raster rows top-row-first into the mapped rect (verified
+    # empirically 2026-12-11: the earlier FLIP_TOP_BOTTOM "compensation"
+    # vertically mirrored the stamp — caption read backwards, QR displaced;
+    # caught by Jeff, who saw reversed text above the QR). Author the raster
+    # in reading order (QR top, caption below) and embed it AS-IS.
+    rgb_f, alpha_f = split_rgba(stamp_png)
 
     pdf = pikepdf.new()
     # NOTE: no manual /Filter here — streams carry raw bytes and pikepdf's
@@ -181,7 +181,7 @@ def md5(p: Path) -> str:
     return hashlib.md5(p.read_bytes()).hexdigest()
 
 
-def verify(original: Path, stamped: Path, td: Path) -> None:
+def verify(original: Path, stamped: Path, td: Path, ttf_path: Path) -> None:
     # 1. fonts: stamped font table must equal original's MINUS object IDs
     #    (qpdf renumbers objects when the overlay is appended; a NEW font ROW
     #    — name/type/embedding like the Sep-4 non-embedded Helvetica — still
@@ -225,6 +225,33 @@ def verify(original: Path, stamped: Path, td: Path) -> None:
     val = qr_from_page(s_last, 150)
     assert val == URL, f'QR decode mismatch: {val!r}'
 
+    # 5b. ORIENTATION GATE — the rendered stamp's ink mask must match the
+    #     raster AS AUTHORED and must match the vertically-MIRRORED raster
+    #     clearly worse. Catches any mirror/flip deterministically.
+    #     (Jeff 2026-12-11 caught the mirrored caption on the live file; the
+    #     QR decodes at any rotation, so decode-only checks cannot catch it.)
+    stamp_png2 = build_stamp_png(ttf_path)
+    crop_img = crop_stamp_gray(s_last, 150)
+    ink = crop_img < 200
+    rmask = (np.asarray(stamp_png2)[:, :, 3] > 128) & \
+            (np.asarray(stamp_png2.convert('L')) < 200)
+    rmask_direct = np.asarray(Image.fromarray(rmask.astype(np.uint8) * 255)
+                              .resize((crop_img.shape[1], crop_img.shape[0]),
+                                      Image.Resampling.NEAREST)) > 128
+    rmask_flip = np.asarray(Image.fromarray(np.flipud(rmask).astype(np.uint8) * 255)
+                            .resize((crop_img.shape[1], crop_img.shape[0]),
+                                    Image.Resampling.NEAREST)) > 128
+    xor_direct = int((ink ^ rmask_direct).sum())
+    xor_flip = int((ink ^ rmask_flip).sum())
+    print(f'  orientation gate: xor_direct={xor_direct} xor_mirrored={xor_flip} '
+          f'(ink={int(ink.sum())})')
+    assert xor_direct < xor_flip * 0.5, \
+        f'stamp orientation mismatch: direct xor {xor_direct} vs mirrored xor {xor_flip} — stamp renders mirrored!'
+    # fidelity is renderer/AA-dependent; 50% is generous vs the ~35% ragged-edge
+    # baseline measured at 150dpi — catches gross misplacement, not AA noise
+    assert xor_direct < 0.5 * int(ink.sum()), \
+        f'stamp render does not match authored raster (xor {xor_direct} of {int(ink.sum())} ink px)'
+
     # 6. text extraction unchanged (caption is raster, not text)
     to = subprocess.run(['pdftotext', str(original), '-'], capture_output=True, text=True).stdout
     ts = subprocess.run(['pdftotext', str(stamped), '-'], capture_output=True, text=True).stdout
@@ -241,7 +268,8 @@ def verify(original: Path, stamped: Path, td: Path) -> None:
 
 
 def main() -> int:
-    src = Path(__file__).resolve().parent.parent / 'public' / 'true-joy-birth-plan.pdf'
+    root = Path(__file__).resolve().parent.parent
+    src = root / 'public' / 'true-joy-birth-plan.pdf'
     if not src.exists():
         print(f'missing {src}')
         return 1
@@ -250,7 +278,7 @@ def main() -> int:
         td = Path(td_s)
 
         ttf = td / 'font.ttf'
-        f = TTFont(str(Path(__file__).resolve().parent.parent / FONT_SRC))
+        f = TTFont(str(root / FONT_SRC))
         f.flavor = None
         f.save(str(ttf))
 
@@ -278,7 +306,7 @@ def main() -> int:
             check=True, capture_output=True)
         assert len(PdfReader(str(stamped)).pages) == n, 'page count changed'
 
-        verify(original_copy, stamped, td)
+        verify(original_copy, stamped, td, ttf)
 
         src.write_bytes(stamped.read_bytes())
         print(f'stamped + verified -> {src}')
