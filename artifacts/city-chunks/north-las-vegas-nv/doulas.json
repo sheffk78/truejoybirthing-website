@@ -2,81 +2,55 @@
   "localDoulas": [
     {
       "name": "Melissa Sandoval",
-      "business": "Doulasophy Birth Doulas",
+      "credential": "CD(DONA)",
+      "practice": "Doulasophy Birth Doulas",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-      "phone": "",
-      "email": "",
-      "location": "North Las Vegas, NV",
-      "certifications": [
-        "CD(DONA)",
-        "Postpartum Doula"
-      ],
-      "services": [
-        "Birth Doula",
-        "Postpartum Doula",
-        "Third Trimester Support"
-      ],
-      "bio": "I'm a DONA certified birth doula (CD) and postpartum doula based in North Las Vegas with over 10 years of experience. I provide full doula service from the third trimester through 6 weeks postpartum throughout the Las Vegas valley.",
+      "quote": "I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas! I am based in North Las Vegas and have been a doula for over 10 years. I provide my full doula service from the third trimester of pregnancy and for 6 weeks postpartum.",
       "photo": "/images/doulas/melissa-sandoval.webp",
-      "photoFound": false
+      "description_chars": 261,
+      "costRange": "$700-$2,200",
+      "isVerified": false,
+      "enrichedAt": null,
+      "description": "Melissa Sandoval is a DONA certified birth doula (CD) who also provides postpartum doula support. She is based in North Las Vegas and serves families throughout the Las Vegas valley, including North and West Las Vegas, and works through Doulasophy Birth Doulas."
     },
     {
       "name": "Melissa Smith",
-      "business": "Placenta Benefits Las Vegas",
+      "credential": "CPMA (Placenta Certification)",
+      "practice": "Postpartum Expert (Placenta Lady, Placenta Benefits Las Vegas)",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-      "phone": "",
-      "email": "",
-      "location": "North Las Vegas, NV",
-      "certifications": [
-        "CPMA (Placenta Certification)"
-      ],
-      "services": [
-        "Placenta Encapsulation",
-        "Postpartum Care",
-        "Newborn Care"
-      ],
-      "bio": "I've been in the birth work field for 12 years and have spent the last 5 years focused specifically on postpartum care. I'm known as the Placenta Lady, offering placenta encapsulation and postpartum support in North Las Vegas.",
+      "quote": "I'm the Placenta Lady! I've been in the birth work field for 12 years... I've spent the last 5 years focused specifically on postpartum care and services.",
       "photo": "/images/doulas/melissa-smith.webp",
-      "photoFound": false
+      "description_chars": 268,
+      "costRange": "$700-$2,200",
+      "isVerified": false,
+      "enrichedAt": null,
+      "description": "Melissa Smith, known locally as the Placenta Lady, has worked in the birth field for twelve years, with the last five focused specifically on postpartum care. She holds a CPMA placenta certification and offers placenta services to families in the North Las Vegas area."
     },
     {
       "name": "Alicia R.",
-      "business": "An Intimate Beginning LLC",
+      "credential": "CPMA (Placenta Certification)",
+      "practice": "An Intimate Beginning LLC",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-      "phone": "",
-      "email": "",
-      "location": "North Las Vegas, NV",
-      "certifications": [
-        "CPMA (Placenta Certification)"
-      ],
-      "services": [
-        "Birth Doula",
-        "Postpartum Doula",
-        "Placenta Encapsulation",
-        "Lactation Support"
-      ],
-      "bio": "We are a family-owned business in North Las Vegas that provides doula and lactation services to the community, supporting families through birth, postpartum, and early feeding journeys.",
+      "quote": "We are a family owned business in North Las Vegas that provides doula and lactation services to the community!",
       "photo": "/images/doulas/alicia-r.webp",
-      "photoFound": false
+      "description_chars": 260,
+      "costRange": "$700-$2,200",
+      "isVerified": false,
+      "enrichedAt": null,
+      "description": "Alicia R. is part of An Intimate Beginning LLC, a family owned business based in North Las Vegas that provides doula and lactation services to the local community. The practice serves families in the city itself rather than requiring a drive across the valley."
     },
     {
       "name": "Carla Parker",
-      "business": "Carla La Doula",
+      "credential": "CD(DONA)",
+      "practice": "Carla La Doula",
       "url": "https://www.bornbir.com/carla-parker",
-      "phone": "",
-      "email": "",
-      "location": "North Las Vegas, NV",
-      "certifications": [
-        "CD(DONA)"
-      ],
-      "services": [
-        "Birth Doula",
-        "Postpartum Doula",
-        "Bilingual (English/Spanish)"
-      ],
-      "bio": "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years of experience serving families in North Las Vegas and the greater Las Vegas valley.",
+      "quote": "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV",
       "photo": "/images/doulas/carla-parker.webp",
-      "photoFound": false
+      "description_chars": 276,
+      "costRange": "$700-$2,200",
+      "isVerified": false,
+      "enrichedAt": null,
+      "description": "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who works bilingually in English and Spanish. Her service area includes North Las Vegas, making her a practical option for Spanish speaking families in the city looking for labor support."
     }
   ]
 }

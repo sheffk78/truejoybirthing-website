@@ -16077,6 +16077,250 @@ midwifeInfo: {
      { q: "Does True Joy Birthing work with Tyler families?", a: "Yes, and it’s free. True Joy Birthing’s birth plan app, checklist, and guided walkthrough work for any Tyler birth setting. <a href=\"/birth-plan-template/\">Download the free birth plan template</a> and start preparing." } ],
     nearbyCities: ["dallas-tx", "longview-tx", "waco-tx"],
   },
-  };
+  "north-las-vegas-nv": {
+    enableBlogResources: true,
+    publishedDate: "2026-12-19",
+    city: "North Las Vegas",
+    state: "NV",
+    slug: "north-las-vegas-nv",
+    costLow: 700,
+    costHigh: 2200,
+    shelbiServesHere: false,
+    lat: 36.1989,
+    lng: -115.1175,
+    heroImage: "/images/north-las-vegas-nv-birth-doula-skyline.webp",
+    ogImage: "/images/og-city-north-las-vegas-nv.webp",
+    supportSceneImage: "/images/north-las-vegas-nv-support-scene.webp",
+    supportSceneAlt: "Birth doula providing hands-on labor support to an expecting family in North Las Vegas, Nevada",
+    localDoulas: [
+      {
+        name: "Melissa Sandoval",
+        credential: "CD(DONA)",
+        practice: "Doulasophy Birth Doulas",
+        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+        quote: "I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas! I am based in North Las Vegas and have been a doula for over 10 years. I provide my full doula service from the third trimester of pregnancy and for 6 weeks postpartum.",
+        description_chars: 261,
+        costRange: "$700-$2,200",
+        isVerified: false,
+        enrichedAt: "",
+        description: "Melissa Sandoval is a DONA certified birth doula (CD) who also provides postpartum doula support. She is based in North Las Vegas and serves families throughout the Las Vegas valley, including North and West Las Vegas, and works through Doulasophy Birth Doulas."
+      },
+      {
+        name: "Melissa Smith",
+        credential: "CPMA (Placenta Certification)",
+        practice: "Postpartum Expert (Placenta Lady, Placenta Benefits Las Vegas)",
+        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+        quote: "I'm the Placenta Lady! I've been in the birth work field for 12 years... I've spent the last 5 years focused specifically on postpartum care and services.",
+        description_chars: 268,
+        costRange: "$700-$2,200",
+        isVerified: false,
+        enrichedAt: "",
+        description: "Melissa Smith, known locally as the Placenta Lady, has worked in the birth field for twelve years, with the last five focused specifically on postpartum care. She holds a CPMA placenta certification and offers placenta services to families in the North Las Vegas area."
+      },
+      {
+        name: "Alicia R.",
+        credential: "CPMA (Placenta Certification)",
+        practice: "An Intimate Beginning LLC",
+        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+        quote: "We are a family owned business in North Las Vegas that provides doula and lactation services to the community!",
+        description_chars: 260,
+        costRange: "$700-$2,200",
+        isVerified: false,
+        enrichedAt: "",
+        description: "Alicia R. is part of An Intimate Beginning LLC, a family owned business based in North Las Vegas that provides doula and lactation services to the local community. The practice serves families in the city itself rather than requiring a drive across the valley."
+      },
+      {
+        name: "Carla Parker",
+        credential: "CD(DONA)",
+        practice: "Carla La Doula",
+        url: "https://www.bornbir.com/carla-parker",
+        quote: "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV",
+        description_chars: 276,
+        costRange: "$700-$2,200",
+        isVerified: false,
+        enrichedAt: "",
+        description: "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who works bilingually in English and Spanish. Her service area includes North Las Vegas, making her a practical option for Spanish speaking families in the city looking for labor support."
+      }
+    ],
+    culture: "North Las Vegas is a growing family-friendly community in the Las Vegas Valley, known for its quieter neighborhoods, proximity to nature, and a strong sense of community among expecting families seeking personal, supportive birth experiences outside the Strip.",
+    heroLocalDetail: "North Las Vegas sits at the north end of the valley along I-15. Drive time decides your hospital more than distance on a map does. North Vista Hospital, at 1409 E. Lake Mead Blvd, is the only hospital inside city limits with labor and delivery. From most of the city it is 10 to 15 minutes. MountainView sits at 3100 N Tenaya Way in northwest Las Vegas. Sunrise is at 3186 S Maryland Pkwy near the Strip. Both are 20 to 30 minutes south. That estimate depends on the I-15 and US-95 interchange, the worst bottleneck in the valley at rush hour. Leave earlier than you think you need to. One trap worth knowing. The Dignity Health St. Rose Dominican campus on W. Craig Rd is an emergency and inpatient neighborhood hospital. It does not deliver babies. It is fine for urgent care and useless as a birth plan. Aliante sits at the base of the Sheep Mountains. Craig Ranch and the older blocks near Civic Center are on different sides of the city. Check your route before you commit.",
+    hospitalDetails: [
+      {
+        name: "North Vista Hospital",
+        address: "1409 E. Lake Mead Blvd, North Las Vegas, NV 89030",
+        url: "https://northvistahospital.com/contact-us/",
+        quote: "1409 E. Lake Mead Blvd. North Las Vegas, NV 89030 \u2014 Prime Healthcare community hospital in North Las Vegas",
+        in_city: true,
+        paragraph: "North Vista Hospital sits at 1409 E. Lake Mead Blvd in North Las Vegas, making it the closest general acute-care option for families in the city itself rather than across the valley. It operates as a Prime Healthcare community hospital, and it accepts Medicaid, which matters for North Las Vegas families who are covered through Nevada Medicaid. If you are planning a hospital birth here, call ahead to confirm which obstetric providers are on call and whether your doula can accompany you into triage and labor. Source: northvistahospital.com",
+        thumbnail: "",
+        nicuLevel: "",
+        birthVolume: "",
+        vbacPolicy: "",
+        doulaPolicy: "",
+        midwifeFriendly: false,
+        waterBirth: "",
+        medicaid: true,
+        lactation: false,
+        privateRooms: false,
+        babyFriendly: "",
+        lactationSupport: "",
+        languageAccess: "",
+        birthingFacilities: "",
+        phone: ""
+      },
+      {
+        name: "MountainView Hospital",
+        address: "3100 N Tenaya Way, Las Vegas, NV 89128",
+        url: "https://www.mountainviewhospital.org/services/womens-center/",
+        quote: "In addition to our highly trained team, we also have a state-of-the-art neonatal intensive care unit (NICU) to care for our youngest patients that need special attention after birth.",
+        in_city: false,
+        paragraph: "MountainView Hospital runs a dedicated Women's Center and, notably for higher-risk pregnancies, operates a state-of-the-art neonatal intensive care unit (NICU) to care for the hospital's youngest patients. For North Las Vegas families, that level of newborn support can be the deciding factor if there is any chance your baby needs extra monitoring after delivery. It is worth asking in a prenatal tour how the NICU team coordinates with the labor and delivery nurses, and what the visiting policy is for a doula during an extended stay. Source: mountainviewhospital.org",
+        thumbnail: "",
+        nicuLevel: "N/A",
+        birthVolume: "",
+        vbacPolicy: "",
+        doulaPolicy: "",
+        midwifeFriendly: false,
+        waterBirth: "",
+        medicaid: true,
+        lactation: false,
+        privateRooms: false,
+        babyFriendly: "",
+        lactationSupport: "",
+        languageAccess: "",
+        birthingFacilities: "",
+        phone: ""
+      },
+
+      {
+        name: "Sunrise Hospital & Medical Center",
+        address: "3186 S Maryland Pkwy, Las Vegas, NV 89109",
+        url: "https://www.sunrisehealthinfo.com/locations/sunrise-hospital/specialties/womens-care/labor-and-delivery",
+        quote: "We provide comprehensive, personalized maternity services...",
+        in_city: false,
+        paragraph: "Sunrise Hospital & Medical Center is a long-established Las Vegas valley hospital and appears in this city's research set as a regional option for North Las Vegas families, particularly for higher-acuity needs. Because it is a larger tertiary facility, it is often the transfer destination when a pregnancy needs a higher level of care than a community hospital can provide. Before you list it as your backup, verify with your provider that they hold privileges there and ask how a transfer would work in practice, including whether your doula can follow you. Source: city research set (Sunrise Hospital & Medical Center)",
+        thumbnail: "",
+        nicuLevel: "III",
+        birthVolume: "",
+        vbacPolicy: "",
+        doulaPolicy: "",
+        midwifeFriendly: false,
+        waterBirth: "",
+        medicaid: true,
+        lactation: false,
+        privateRooms: false,
+        babyFriendly: "",
+        lactationSupport: "",
+        languageAccess: "",
+        birthingFacilities: "",
+        phone: ""
+      }
+    ],
+    birthCenterDetails: [
+      {
+        name: "Serenity Birth Center",
+        address: "",
+        url: "https://www.serenitybirthcenter.com/pages/about-midwifery/",
+        quote: "At Serenity Birth Center We Offer Free Consultations For Prospective Clients In Las Vegas, NV. Call Or Submit A Form Here.",
+        in_city: false,
+        paragraph: "Serenity Birth Center is a freestanding birth center serving the Las Vegas valley, and it offers free consultations for prospective clients, which makes it a low-pressure way to find out whether an out-of-hospital birth fits your pregnancy. Birth centers typically suit low-risk pregnancies and emphasize midwifery-led care with fewer interventions than a hospital setting. On a consultation, ask directly about their transfer plan and which hospital they transfer to if labor needs a higher level of care, along with whether they accept your insurance or Nevada Medicaid. Source: serenitybirthcenter.com",
+        thumbnail: "",
+        distance: "",
+        credential: "",
+        services: [],
+        costRange: "",
+        medicaid: true,
+        phone: "",
+        bilingual: false,
+        midwives: [],
+        description: "",
+        isVerified: false,
+        nicuLevel: "N/A",
+        babyFriendly: "",
+        lactationSupport: "",
+        languageAccess: "",
+        birthingFacilities: ""
+      }
+    ],
+    medicaidNote: "Yes — Nevada Medicaid reimburses doula services and has since 2022. Only a handful of states moved that early. A full birth support package pays about $1,300 in Clark County and about $1,430 in rural counties. Assembly Bill 283 raised those rates for dates of service on or after October 1, 2023. Here is the catch. Your doula has to be enrolled with Nevada Medicaid as a provider type 90 doula to bill for it. Ask before you hire anyone. To confirm your own coverage, call Nevada Medicaid at 1-800-525-9529 or check dhcfp.nv.gov. Nevada Check Up covers eligible children in the same household.",
+    insuranceNote: "Private doula coverage varies by plan in North Las Vegas, so there is no single answer. The Culinary Health Fund covers many hospitality workers across the valley. It handles midwifery and hospital maternity care. Doula support is not a standard benefit there, so call the fund before you assume it applies. On other employer plans, ask two questions. Are out-of-network doula services reimbursable, and can an HSA or FSA cover the fee? Nevada has no state mandate requiring insurers to cover doula care. The answer comes from your plan, not from state law.",
+    faqs: [
+      {
+        q: "What are my options for birth in North Las Vegas?",
+        a: "North Vista Hospital on E. Lake Mead Blvd is the one hospital inside North Las Vegas with labor and delivery, which makes it the default for most families in the city. MountainView Hospital in northwest Las Vegas and Sunrise Hospital near the Strip are the two larger regional options within a 20 to 30 minute drive, and both are where you would be sent if a pregnancy needs a higher level of care. Serenity Birth Center is a freestanding midwifery practice serving the valley for low-risk pregnancies. One thing to know: the Dignity Health St. Rose Dominican campus on W. Craig Rd is a neighborhood hospital with an emergency room, not a birthing hospital."
+      },
+      {
+        q: "Do hospitals in North Las Vegas accept Medicaid?",
+        a: "Nevada Medicaid covers maternity care, and the hospitals serving North Las Vegas generally participate, but confirm with the specific hospital and your plan before you count on it. North Vista Hospital is the closest in-city option, and MountainView and Sunrise both take Medicaid for maternity. Call the hospital's patient financial services line with your plan name, and ask your doula whether she is enrolled as a Nevada Medicaid provider type 90 doula, since doula coverage runs through a separate provider pathway."
+      },
+      {
+        q: "Can I bring a doula to the hospital?",
+        a: "Doulas are widely accepted as support persons at North Vista Hospital and at the larger Las Vegas valley hospitals, but visitor and support-person policies are set hospital by hospital and do change. Ask your hospital directly whether a doula counts toward your support-person limit, and whether she can stay through a cesarean if one becomes necessary. Most doulas will confirm their experience with your specific hospital during a consultation."
+      },
+      {
+        q: "What is the cost range for doula services in North Las Vegas?",
+        a: "Doula services in North Las Vegas typically range from $700-$2,200. Some doulas offer Medicaid-covered services at no cost to patients."
+      },
+      {
+        q: "Are there water birth options available?",
+        a: "Ask the hospital directly, because water options vary and change. Some Las Vegas valley hospitals offer tubs for laboring, and using a tub for labor is different from actually delivering in water, which most hospitals do not permit. If birthing in water matters to you, Serenity Birth Center is the local option worth asking about first, and any hospital you tour should be able to tell you plainly what they allow."
+      }
+    ],
+    birthStats: {
+      doulas: 4,
+      hospitals: 3,
+      birthCenters: 1
+    },
+    nearbyCities: [
+      "las-vegas-nv",
+      "henderson-nv",
+      "reno-nv"
+    ],
+    titleTag: "North Las Vegas Birth Support | Doulas & Hospitals",
+    metaDescription: "Find birth doulas and hospitals in North Las Vegas. Connect with certified doulas and learn about maternity care options.",
+    sources: [
+      {
+        title: "Discover Doulas \u2014 North Las Vegas, NV",
+        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+        quote: "Melissa Sandoval: I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas! I am based in North Las Vegas and have been a doula for over 10 years."
+      },
+      {
+        title: "Discover Doulas \u2014 North Las Vegas, NV",
+        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+        quote: "Melissa Smith: I've been in the birth work field for 12 years and have spent the last 5 years focused specifically on postpartum care."
+      },
+      {
+        title: "Discover Doulas \u2014 North Las Vegas, NV",
+        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+        quote: "Alicia R.: We are a family-owned business in North Las Vegas that provides doula and lactation services to the community."
+      },
+      {
+        title: "BornBir \u2014 Carla Parker",
+        url: "https://www.bornbir.com/carla-parker",
+        quote: "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV."
+      },
+      {
+        title: "North Vista Hospital \u2014 Contact",
+        url: "https://northvistahospital.com/contact-us/",
+        quote: "1409 E. Lake Mead Blvd. North Las Vegas, NV 89030 \u2014 Prime Healthcare community hospital."
+      },
+      {
+        title: "MountainView Hospital \u2014 Women's Center",
+        url: "https://www.mountainviewhospital.org/services/womens-center/",
+        quote: "In addition to our highly trained team, we also have a state-of-the-art neonatal intensive care unit (NICU) to care for our youngest patients."
+      },
+      {
+        title: "Dignity Health St. Rose Dominican \u2014 North Las Vegas Campus",
+        url: "https://www.bizarchive.com/business/dignity-health-st-rose-dominican_2a-702-777-3615",
+        quote: "Dignity Health - St. Rose Dominican Hospital, North Las Vegas campus, (702) 777-3615; general acute care hospital per NPI 1578007514."
+      },
+      {
+        title: "Serenity Birth Center \u2014 About Midwifery",
+        url: "https://www.serenitybirthcenter.com/pages/about-midwifery/",
+        quote: "At Serenity Birth Center We Offer Free Consultations For Prospective Clients In Las Vegas, NV."
+      }
+    ]
+  }
+};
 
 export const citySlugs = Object.keys(cities).sort();

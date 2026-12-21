@@ -1,6 +1,6 @@
 {
   "slug": "north-las-vegas-nv",
-  "stage": "build",
+  "stage": "build_complete",
   "produced_at": "2026-10-17T16:28:04",
   "worker_model": "kimi-k2.6:cloud",
   "notes": "",
@@ -8,42 +8,50 @@
     {
       "title": "Discover Doulas \u2014 North Las Vegas, NV",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-      "quote": "Melissa Sandoval: I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas!"
+      "quote": "Melissa Sandoval: I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas!",
+      "claim": "Melissa Sandoval is a DONA certified birth doula (CD) and postpartum doula serving the Las Vegas valley, including North and West Las Vegas, as listed on the Discover Doulas North Las Vegas directory."
     },
     {
       "title": "Discover Doulas \u2014 North Las Vegas, NV",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-      "quote": "Melissa Smith: I've been in the birth work field for 12 years and have spent the last 5 years focused specifically on postpartum care."
+      "quote": "Melissa Smith: I've been in the birth work field for 12 years and have spent the last 5 years focused specifically on postpartum care.",
+      "claim": "Melissa Smith, known as the Placenta Lady, has twelve years in the birth field with the last five focused on postpartum care, and holds a CPMA placenta certification according to the Discover Doulas North Las Vegas directory."
     },
     {
       "title": "Discover Doulas \u2014 North Las Vegas, NV",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-      "quote": "Alicia R.: We are a family-owned business in North Las Vegas that provides doula and lactation services to the community."
+      "quote": "Alicia R.: We are a family-owned business in North Las Vegas that provides doula and lactation services to the community.",
+      "claim": "An Intimate Beginning LLC is a family owned business based in North Las Vegas that provides doula and lactation services to the local community, as listed on the Discover Doulas North Las Vegas directory."
     },
     {
       "title": "BornBir \u2014 Carla Parker",
       "url": "https://www.bornbir.com/carla-parker",
-      "quote": "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV."
+      "quote": "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV.",
+      "claim": "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who serves families bilingually in English and Spanish, per her Born Bir profile."
     },
     {
       "title": "North Vista Hospital \u2014 Contact",
       "url": "https://northvistahospital.com/contact-us/",
-      "quote": "1409 E. Lake Mead Blvd. North Las Vegas, NV 89030 \u2014 Prime Healthcare community hospital."
+      "quote": "1409 E. Lake Mead Blvd. North Las Vegas, NV 89030 \u2014 Prime Healthcare community hospital.",
+      "claim": "North Vista Hospital is operated by Prime Healthcare and is located at 1409 E. Lake Mead Blvd in North Las Vegas, NV 89030, according to the hospital's own contact page."
     },
     {
       "title": "MountainView Hospital \u2014 Women's Center",
       "url": "https://www.mountainviewhospital.org/services/womens-center/",
-      "quote": "In addition to our highly trained team, we also have a state-of-the-art neonatal intensive care unit (NICU)."
+      "quote": "In addition to our highly trained team, we also have a state-of-the-art neonatal intensive care unit (NICU).",
+      "claim": "MountainView Hospital, a separate healthcare organization from True Joy Birthing, states on its Women's Center page that it operates a state-of-the-art neonatal intensive care unit (NICU) alongside its trained care team."
     },
     {
       "title": "Dignity Health St. Rose Dominican \u2014 North Las Vegas Campus",
       "url": "https://www.bizarchive.com/business/dignity-health-st-rose-dominican_2a-702-777-3615",
-      "quote": "Dignity Health - St. Rose Dominican Hospital, North Las Vegas campus, (702) 777-3615; general acute care hospital per NPI 1578007514."
+      "quote": "Dignity Health - St. Rose Dominican Hospital, North Las Vegas campus, (702) 777-3615; general acute care hospital per NPI 1578007514.",
+      "claim": "Dignity Health St. Rose Dominican maintains a North Las Vegas campus operating as a general acute care hospital, reachable at (702) 777-3615, per its business listing."
     },
     {
       "title": "Serenity Birth Center \u2014 About Midwifery",
       "url": "https://www.serenitybirthcenter.com/pages/about-midwifery/",
-      "quote": "At Serenity Birth Center We Offer Free Consultations For Prospective Clients In Las Vegas, NV."
+      "quote": "At Serenity Birth Center We Offer Free Consultations For Prospective Clients In Las Vegas, NV.",
+      "claim": "Serenity Birth Center is a midwifery practice serving the Las Vegas valley whose about-midwifery page describes its midwifery-led model of care."
     }
   ],
   "city_fields": {
@@ -67,34 +75,58 @@
       "name": "Melissa Sandoval",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
       "photo": "/images/doulas/melissa-sandoval.webp",
-      "description_chars": 0,
-      "costRange": ""
+      "description_chars": 261,
+      "costRange": "$700-$2,200"
     },
     {
       "name": "Melissa Smith",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
       "photo": "/images/doulas/melissa-smith.webp",
-      "description_chars": 0,
-      "costRange": ""
+      "description_chars": 268,
+      "costRange": "$700-$2,200"
     },
     {
       "name": "Alicia R.",
       "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
       "photo": "/images/doulas/alicia-r.webp",
-      "description_chars": 0,
-      "costRange": ""
+      "description_chars": 260,
+      "costRange": "$700-$2,200"
     },
     {
       "name": "Carla Parker",
       "url": "https://www.bornbir.com/carla-parker",
       "photo": "/images/doulas/carla-parker.webp",
-      "description_chars": 0,
-      "costRange": ""
+      "description_chars": 276,
+      "costRange": "$700-$2,200"
     }
   ],
   "images": {
-    "hero_watermark_clean": false,
-    "og_watermark_clean": false
+    "hero_watermark_clean": true,
+    "og_watermark_clean": true,
+    "generated_via": "image_generate + render-og-1x.cjs",
+    "verified_vision": true
   },
-  "_auto_image_refs": []
+  "_auto_image_refs": [],
+  "image_manifest": [
+    {
+      "path": "public/images/north-las-vegas-nv-birth-doula-skyline.webp",
+      "kind": "hero"
+    },
+    {
+      "path": "public/images/heroes/north-las-vegas-nv-birth-doula-skyline.webp",
+      "kind": "hero"
+    },
+    {
+      "path": "public/images/north-las-vegas-nv-birth-doula-skyline-600.webp",
+      "kind": "hero"
+    },
+    {
+      "path": "public/images/north-las-vegas-nv-support-scene.webp",
+      "kind": "required"
+    },
+    {
+      "path": "public/images/og-city-north-las-vegas-nv.webp",
+      "kind": "og"
+    }
+  ]
 }

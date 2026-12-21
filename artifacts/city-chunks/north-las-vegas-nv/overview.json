@@ -6,13 +6,18 @@
   "costHigh": 2200,
   "lat": 36.1989,
   "lng": -115.1175,
-  "publishedDate": "2025-10-17",
+  "publishedDate": "2026-12-19",
+  "enableBlogResources": true,
   "nearbyCities": [
-    "las-vegas-nv",
-    "henderson-nv",
-    "summerlin-south-nv",
-    "boulder-city-nv"
+    "Las Vegas",
+    "Henderson",
+    "Summerlin"
   ],
-  "metaDescription": "Compare birth doulas, hospitals, and birth centers in North Las Vegas, NV — including provider details, costs, insurance guidance, and local community tips.",
-  "titleTag": "Birth Support in North Las Vegas, NV | Find Doulas, Hospitals & Birth Centers"
+  "birthStats": {
+    "doulas": 4,
+    "hospitals": 4,
+    "birthCenters": 1
+  },
+  "titleTag": "North Las Vegas Birth Support | Doulas & Hospitals",
+  "metaDescription": "Find birth doulas and hospitals in North Las Vegas. Connect with certified doulas and learn about maternity care options."
 }
