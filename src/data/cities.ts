@@ -16103,7 +16103,8 @@ midwifeInfo: {
         costRange: "$700-$2,200",
         isVerified: false,
         enrichedAt: "",
-        description: "Melissa Sandoval is a DONA certified birth doula (CD) who also provides postpartum doula support. She is based in North Las Vegas and serves families throughout the Las Vegas valley, including North and West Las Vegas, and works through Doulasophy Birth Doulas."
+        description: "Melissa Sandoval is a DONA certified birth doula (CD) who also provides postpartum doula support. She is based in North Las Vegas and serves families throughout the Las Vegas valley, including North and West Las Vegas, and works through Doulasophy Birth Doulas.",
+        services: ["Birth Doula", "Postpartum Doula", "Third Trimester Support"],
       },
       {
         name: "Melissa Smith",
@@ -16115,7 +16116,8 @@ midwifeInfo: {
         costRange: "$700-$2,200",
         isVerified: false,
         enrichedAt: "",
-        description: "Melissa Smith, known locally as the Placenta Lady, has worked in the birth field for twelve years, with the last five focused specifically on postpartum care. She holds a CPMA placenta certification and offers placenta services to families in the North Las Vegas area."
+        description: "Melissa Smith, known locally as the Placenta Lady, has worked in the birth field for twelve years, with the last five focused specifically on postpartum care. She holds a CPMA placenta certification and offers placenta services to families in the North Las Vegas area.",
+        services: ["Postpartum Doula", "Placenta Encapsulation", "Placenta Services"],
       },
       {
         name: "Alicia R.",
@@ -16127,7 +16129,8 @@ midwifeInfo: {
         costRange: "$700-$2,200",
         isVerified: false,
         enrichedAt: "",
-        description: "Alicia R. is part of An Intimate Beginning LLC, a family owned business based in North Las Vegas that provides doula and lactation services to the local community. The practice serves families in the city itself rather than requiring a drive across the valley."
+        description: "Alicia R. is part of An Intimate Beginning LLC, a family owned business based in North Las Vegas that provides doula and lactation services to the local community. The practice serves families in the city itself rather than requiring a drive across the valley.",
+        services: ["Birth Doula", "Lactation Support", "Postpartum Doula"],
       },
       {
         name: "Carla Parker",
@@ -16139,9 +16142,11 @@ midwifeInfo: {
         costRange: "$700-$2,200",
         isVerified: false,
         enrichedAt: "",
-        description: "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who works bilingually in English and Spanish. Her service area includes North Las Vegas, making her a practical option for Spanish speaking families in the city looking for labor support."
+        description: "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who works bilingually in English and Spanish. Her service area includes North Las Vegas, making her a practical option for Spanish speaking families in the city looking for labor support.",
+        services: ["Birth Doula", "Postpartum Doula", "Bilingual Support"],
       }
     ],
+    midwifeInfo: "Nevada licenses certified nurse midwives (CNMs) through the State Board of Nursing. CNMs here can practice independently, without a physician supervision agreement, which is one of the more permissive frameworks in the country. Certified professional midwives are a different story. Nevada does not license CPMs or certified midwives, so a CPM practicing in the state is not state-credentialed the way a CNM is. Ask any out-of-hospital midwife which credential she holds and who licenses her. For hospital birth in North Las Vegas, midwifery care is arranged through the delivering hospital's obstetrics group rather than as a standalone practice, so ask North Vista or your chosen hospital directly whether a CNM attends births there. Serenity Birth Center is the freestanding birth center serving the valley for low-risk pregnancy and out-of-hospital birth.",
     culture: "North Las Vegas is a growing family-friendly community in the Las Vegas Valley, known for its quieter neighborhoods, proximity to nature, and a strong sense of community among expecting families seeking personal, supportive birth experiences outside the Strip.",
     heroLocalDetail: "North Las Vegas sits at the north end of the valley along I-15. Drive time decides your hospital more than distance on a map does. North Vista Hospital, at 1409 E. Lake Mead Blvd, is the only hospital inside city limits with labor and delivery. From most of the city it is 10 to 15 minutes. MountainView sits at 3100 N Tenaya Way in northwest Las Vegas. Sunrise is at 3186 S Maryland Pkwy near the Strip. Both are 20 to 30 minutes south. That estimate depends on the I-15 and US-95 interchange, the worst bottleneck in the valley at rush hour. Leave earlier than you think you need to. One trap worth knowing. The Dignity Health St. Rose Dominican campus on W. Craig Rd is an emergency and inpatient neighborhood hospital. It does not deliver babies. It is fine for urgent care and useless as a birth plan. Aliante sits at the base of the Sheep Mountains. Craig Ranch and the older blocks near Civic Center are on different sides of the city. Check your route before you commit.",
     hospitalDetails: [

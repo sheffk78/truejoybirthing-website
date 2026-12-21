@@ -1,0 +1,47 @@
+{
+  "slug": "north-las-vegas-nv",
+  "checked_at": "2026-12-21T20:51:23.368156Z",
+  "method": "vision_analyze at emitted 2x zoom, per-crop, defect-specific questions",
+  "figure_count": {
+    "hero": 1,
+    "support": 2,
+    "og": 1
+  },
+  "blob_resolution": {
+    "hero-fig0": "human figure (pregnant woman, correct anatomy)",
+    "hero-fig1": "terrain \u2014 foreground boulder, 0 humans",
+    "hero-fig2": "terrain/vegetation + distant skyline, 0 humans"
+  },
+  "verdicts": [
+    {
+      "crop": "north-las-vegas-nv-hero-fig0.png",
+      "verdict": "pass",
+      "defects": [],
+      "notes": "Single pregnant woman in left-facing profile, 2 arms, hands cradling upper and lower belly, correct belly-vs-facing orientation, clean single head, no melted joints. Backlit silhouette suppresses fine detail but no gross artifact."
+    },
+    {
+      "crop": "north-las-vegas-nv-hero-fig1.png",
+      "verdict": "pass",
+      "defects": [],
+      "notes": "Not a human figure. Smooth weathered foreground boulder with desert scrub. 0 figures / 0 arms / 0 digits. False-positive blob."
+    },
+    {
+      "crop": "north-las-vegas-nv-hero-fig2.png",
+      "verdict": "pass",
+      "defects": [],
+      "notes": "Not a human figure. Desert scrub, boulders and the hazy Las Vegas skyline. 0 figures / 0 arms / 0 digits. False-positive blob."
+    },
+    {
+      "crop": "north-las-vegas-nv-support-fig0.png",
+      "verdict": "pass",
+      "defects": [],
+      "notes": "2 human figures, both anatomically clean: 2 arms each, normal finger counts (ring visible on doula hand), natural elbow/wrist bends, undistorted faces, no merging into the birthing ball, bed, or floor."
+    },
+    {
+      "crop": "north-las-vegas-nv-og-fig0.png",
+      "verdict": "pass",
+      "defects": [],
+      "notes": "OG right panel shows the same single pregnant silhouette over golden-hour desert. 1 figure, 2 arms, plausible hands. Left-panel text renders cleanly; clipping is the crop boundary, not a glyph defect."
+    }
+  ]
+}
