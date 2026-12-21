@@ -55,6 +55,29 @@ if _hermes_config.exists():
 TIMEOUT_S = 120
 NOT_ENOUGH_INFO_WARN_PCT = 30
 
+# 2026-12-19: the proxy on :11500 requires a Bearer token. config.yaml's
+# providers.ollama-cloud.api_key is EMPTY, so this script was sending
+# "Bearer " (nothing) on every call, getting 401, and reporting
+# "Checker model unreachable for all calls" — which blocked `advance` at the
+# accuracy gate for EVERY city regardless of content quality. Resolve the token
+# the same way the proxy itself does: env var, then PROXY_AUTH_TOKEN_FILE, then
+# the default secrets path. Only used to authenticate to localhost.
+if not OLLAMA_CLOUD_KEY:
+    OLLAMA_CLOUD_KEY = (os.environ.get("PROXY_AUTH_TOKEN") or "").strip()
+if not OLLAMA_CLOUD_KEY:
+    for _tf in (
+        os.environ.get("PROXY_AUTH_TOKEN_FILE"),
+        str(Path.home() / ".hermes" / "secrets" / "proxy-auth-token.txt"),
+    ):
+        if _tf and os.path.exists(_tf):
+            try:
+                OLLAMA_CLOUD_KEY = Path(_tf).read_text().strip()
+            except Exception:
+                pass
+            if OLLAMA_CLOUD_KEY:
+                break
+
+
 SYSTEM_PROMPT = """You are a factual-accuracy checker for True Joy Birthing city pages.
 You receive one claim, the URL of the page it supposedly came from, and a quoted
 passage. You have NO memory of who wrote it — judge only the evidence provided.

@@ -282,7 +282,9 @@ def validate_verify_deploy(c, b, violations, live_http=None):
             violations.append(f"vision_verdict_file: file not found: {vf}")
 
 
-def validate_video_outreach(c, b, violations):
+def validate_video(c, b, violations):
+    # 2026-12-09 DAG split: the video stage validates video production only.
+    # Outreach evidence moved to validate_outreach_release (post-approval).
     # Mirror preflight G2/G3 semantics: the local mp4 is routinely cleaned up
     # after upload, so video_file is required ONLY when there is no registered
     # upload. If youtube_id binds to video-embeds.ts, absence is expected.
@@ -326,7 +328,13 @@ def validate_video_outreach(c, b, violations):
             tpath = PROJECT_DIR / thumb
         req(tpath.exists(), f"thumbnail_path: not found on disk: {thumb}", violations)
     req(c.get("embed_verified") is True, "embed_verified: required true", violations)
-    req(isinstance(c.get("outreach"), list), "outreach: required list (may be empty if blocked — record status)", violations)
+
+
+def validate_outreach_release(c, b, violations):
+    # 2026-12-09 DAG split: outreach happens ONLY after Jeff's review approval.
+    # This contract proves the sends actually happened (send-log backed).
+    req(isinstance(c.get("outreach"), list),
+        "outreach: required list (may be empty if blocked — record status)", violations)
     for i, o in enumerate(c.get("outreach") or []):
         if isinstance(o, dict) and o.get("status") in ("sent", "queued"):
             req(bool((o.get("message_id") or "").strip()),
@@ -438,7 +446,7 @@ def compare_mode(slug, stage, violations):
         dsr = re.search(r"dataSource:\s*\"([^\"]+)\"", b)
         sk["birthstats"] = {"dataYear": int(by.group(1)) if by else None,
                             "dataSource": dsr.group(1) if dsr else None}
-    elif stage == "video_outreach":
+    elif stage == "video":
         vi = field(b, "videoId") or field(b, "youtubeId")
         if vi:
             sk["youtube_id"] = vi
@@ -503,8 +511,10 @@ def main():
         validate_enrich(c, b, violations)
     elif stage == "verify_deploy":
         validate_verify_deploy(c, b, violations)
-    elif stage == "video_outreach":
-        validate_video_outreach(c, b, violations)
+    elif stage == "video":
+        validate_video(c, b, violations)
+    elif stage == "outreach_release":
+        validate_outreach_release(c, b, violations)
 
     if violations:
         fail(violations, "retryable")

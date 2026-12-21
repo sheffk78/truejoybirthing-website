@@ -16,7 +16,9 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CITIES_TS = PROJECT_DIR / "src" / "data" / "cities.ts"
 HANDOFF_DIR = PROJECT_DIR / "artifacts" / "handoffs"
-STAGES = ["build", "enrich", "verify_deploy", "video_outreach"]
+STAGES = ["build", "enrich", "verify_deploy", "video", "outreach_release"]
+# 2026-12-09 DAG split: "video_outreach" is the LEGACY name for "video";
+# "outreach_release" is the NEW post-approval outreach stage.
 
 COST_RANGE_RE = r"^\$\s?[\d,]+(\.\d+)?\s*[-–—]\s*\$?\s?[\d,]+(\.\d+)?$"
 URL_RE = r"^https?://[^\s\"'<>]+$"
@@ -218,13 +220,16 @@ def contract_skeleton(slug: str, stage: str) -> dict:
             "live_http": None,            # required == 200
             "vision_verdict_file": None,  # artifacts/gates/vision/{slug}.json, all crops pass
         })
-    elif stage == "video_outreach":
+    elif stage == "video":
         base.update({
             "video_file": None,           # path, must exist and be > 10MB
             "video_mb": None,
             "youtube_id": None,           # required, 11-char ID
             "thumbnail_path": None,       # must exist on disk
             "embed_verified": None,       # required True
+        })
+    elif stage == "outreach_release":
+        base.update({
             "outreach": [                 # >= 0; R41: proof of contact = message_id
                 {"provider": None, "status": None, "message_id": None},
             ],

@@ -1,0 +1,19 @@
+{
+  "city": "north-las-vegas-nv",
+  "stage": "build",
+  "timestamp": "2026-12-19T22:59:27.928983Z",
+  "status": "INITIAL",
+  "notes": "Checkpoint 1/10: Starting BUILD stage. Current state shows failed build with 38 tool calls but no effect. Need to research providers, hospitals, birth centers for North Las Vegas NV. City type corrected from 'skeleton' to 'enriched' based on existing research-findings.json. Next: write checkpoint file, then begin data chunk creation.",
+  "next_steps": [
+    "research providers/hospitals/birth centers",
+    "write overview.json with city fields",
+    "write doulas.json with local doulas",
+    "write places.json with hospital details",
+    "write prose.json with culture notes",
+    "write faqs.json",
+    "write sources.json",
+    "merge all chunks",
+    "validate with npx tsx scripts/validate-city-data.ts",
+    "advance state machine"
+  ]
+}

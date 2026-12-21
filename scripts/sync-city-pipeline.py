@@ -45,6 +45,9 @@ STAGE_MILESTONES = {
     "enrich": "Provider, hospital and cost details are being enriched",
     "verify_deploy": "Final checks and publishing are in progress",
     "video_outreach": "A city video is being produced",
+    "video": "A city video is being produced",
+    "human_review_required": "Waiting for your review before outreach",
+    "outreach_release": "Approved — reaching out to local providers",
     "queued": "This page is queued for updates",
     "blocked": "Updates to this page are on hold",
 }

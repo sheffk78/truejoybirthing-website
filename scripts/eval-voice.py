@@ -43,7 +43,14 @@ ARTIFACTS_DIR = PROJECT_DIR / "artifacts" / "evals"
 # enrichment-review.py precedent: "the fresh-context review is what catches
 # quality issues". Config-driven so a model switch is a one-line change.
 # 2026-10-20 consolidation: default re-pointed atlas:latest → Flash.
-CHECKER_MODEL = os.environ.get("TJB_VOICE_CHECKER_MODEL", "qwen3.8-flash-next:125b-a6b-q4_K_M")
+# 2026-12-19: default was "qwen3.8-flash-next:125b-a6b-q4_K_M", which is not in
+# this host's model list (/api/show -> 404). Every eval-loop run therefore died
+# as "eval infra failure (model unreachable)", so `advance` could never complete
+# and cities could never leave a stage no matter how good the content was.
+# Point at a model that actually exists locally and is already used by
+# eval-accuracy for the same aux-purpose routing. Override per-host with
+# TJB_VOICE_CHECKER_MODEL if a stronger checker is available.
+CHECKER_MODEL = os.environ.get("TJB_VOICE_CHECKER_MODEL", "glm-5.3-flash:cloud")
 OLLAMA_LOCAL_URL = os.environ.get("TJB_OLLAMA_LOCAL_URL", "http://127.0.0.1:11434/api/chat")
 TIMEOUT_S = 180
 

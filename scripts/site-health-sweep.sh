@@ -25,6 +25,24 @@ set -euo pipefail
 # 2026-10-30 07:07). Stock interpreters only below this line.
 unset PYTHONPATH PYTHONNOUSERSITE
 
+# 2026-11-29: Hermes toolchain pythons (e.g. tools/python-3.14.9+20261021) can
+# lead PATH under the cron env and ship WITHOUT PIL/numpy -> check-og-content.py
+# and the facility-paragraph checker die on ImportError (stderr suppressed) and
+# every image/content check falsifies (13 false S11 FAILS 2026-11-29 07:05;
+# same class as the 2026-10-30 PYTHONPATH poisoning). Preflight: pick an
+# interpreter that actually imports PIL+numpy before any content checks run.
+PYBIN=""
+for CAND_PY in /usr/bin/python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+  if "$CAND_PY" -c "import PIL, numpy" >/dev/null 2>&1; then PYBIN="$CAND_PY"; break; fi
+done
+if [ -z "$PYBIN" ]; then
+  echo "PREFLIGHT FAIL: no PIL-capable python3 found - content checks would falsify; exiting."
+  exit 1
+fi
+# python3 shim: route ALL existing call sites through the verified interpreter so
+# a cron-inherited toolchain python (no PIL/numpy) can never falsify checks again.
+python3() { "$PYBIN" "$@"; }
+
 PROJECT_DIR="/Users/socializerender/Projects/truejoybirthing-website"
 cd "$PROJECT_DIR"
 
@@ -96,6 +114,18 @@ fi
 # ── H1: Live page returns 200 ──────────────────────────────────────
 health_header "H1: Live Page Health"
 for city_slug in "${CITIES[@]}"; do
+  # 2026-12-12: miami-fl was consolidated into the FL state page (public/_redirects
+  # lines 167-168: 301 → /birth-support/fl/; [state].astro / [city].astro filter miami-fl).
+  # Assert the expected redirect instead of flagging a healthy consolidation as a 301 error.
+  if [ "$city_slug" = "miami-fl" ]; then
+    MIAMI_PROBE=$(curl -s -o /dev/null -w "%{http_code}|%{redirect_url}" "https://truejoybirthing.com/birth-support/miami-fl/" 2>/dev/null || echo "000|")
+    if [ "$MIAMI_PROBE" = "301|https://truejoybirthing.com/birth-support/fl/" ]; then
+      health_pass "miami-fl — 301→/birth-support/fl/ (consolidated; expected redirect verified)"
+    else
+      health_fail "miami-fl — expected 301 → /birth-support/fl/, got: $MIAMI_PROBE"
+    fi
+    continue
+  fi
   HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://truejoybirthing.com/birth-support/${city_slug}/" 2>/dev/null || echo "000")
   # 2026-09-17: single retry on transient CDN 404s (elk-grove-ca flagged 404 at
   # 10:31, verified 200 minutes later — one 3s retry kills that false alert).

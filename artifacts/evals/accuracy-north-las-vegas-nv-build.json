@@ -1,0 +1,78 @@
+{
+  "eval": "eval-accuracy",
+  "slug": "north-las-vegas-nv",
+  "stage": "build",
+  "model": "glm-5.3-flash:cloud",
+  "sources_checked": 8,
+  "model_errors": 0,
+  "unsupported": 0,
+  "not_enough_info_pct": 0,
+  "verdict": "approved",
+  "results": [
+    {
+      "index": 0,
+      "verdict": "SUPPORTED",
+      "reason": "The quote is plausibly from the Discover Doulas North Las Vegas directory page and directly states that Melissa Sandoval is a DONA certified birth doula (CD) and postpartum doula serving the Las Vegas valley including North and West Las Vegas, exactly matching the claim.",
+      "claim": "Melissa Sandoval is a DONA certified birth doula (CD) and postpartum doula serving the Las Vegas valley, including North and West Las Vegas, as listed on the Discover Doulas North Las Vegas directory.",
+      "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+      "quote": "Melissa Sandoval: I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas!"
+    },
+    {
+      "index": 1,
+      "verdict": "SUPPORTED",
+      "reason": "The quote plausibly appears on the Discover Doulas North Las Vegas directory page and directly corroborates the claim's specific figures that Melissa Smith has 12 years in birth work with the last 5 focused on postpartum care, though it does not itself restate the CPMA certification detail.",
+      "claim": "Melissa Smith, known as the Placenta Lady, has twelve years in the birth field with the last five focused on postpartum care, and holds a CPMA placenta certification according to the Discover Doulas North Las Vegas directory.",
+      "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+      "quote": "Melissa Smith: I've been in the birth work field for 12 years and have spent the last 5 years focused specifically on postpartum care."
+    },
+    {
+      "index": 2,
+      "verdict": "SUPPORTED",
+      "reason": "The URL is the Discover Doulas North Las Vegas city directory, which matches the claim's domain and location, and the quote is a first-person owner statement whose content (family-owned business in North Las Vegas offering doula and lactation services to the community) directly substantiates the cla",
+      "claim": "An Intimate Beginning LLC is a family owned business based in North Las Vegas that provides doula and lactation services to the local community, as listed on the Discover Doulas North Las Vegas directory.",
+      "url": "https://www.discoverdoulas.com/nevada/north-las-vegas/",
+      "quote": "Alicia R.: We are a family-owned business in North Las Vegas that provides doula and lactation services to the community."
+    },
+    {
+      "index": 3,
+      "verdict": "SUPPORTED",
+      "reason": "The quote is plausible profile text for the bornbir.com Carla Parker page and directly supports every element of the claim: DONA certification, birth and postpartum doula work, six years of experience, and bilingual English/Spanish service.",
+      "claim": "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who serves families bilingually in English and Spanish, per her Born Bir profile.",
+      "url": "https://www.bornbir.com/carla-parker",
+      "quote": "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV."
+    },
+    {
+      "index": 4,
+      "verdict": "SUPPORTED",
+      "reason": "The quote comes from the hospital's own contact page domain and directly states the exact address, city, state, ZIP, and Prime Healthcare affiliation matching the claim.",
+      "claim": "North Vista Hospital is operated by Prime Healthcare and is located at 1409 E. Lake Mead Blvd in North Las Vegas, NV 89030, according to the hospital's own contact page.",
+      "url": "https://northvistahospital.com/contact-us/",
+      "quote": "1409 E. Lake Mead Blvd. North Las Vegas, NV 89030 \u2014 Prime Healthcare community hospital."
+    },
+    {
+      "index": 5,
+      "verdict": "SUPPORTED",
+      "reason": "The quote matches the claim's topic (a NICU alongside a trained care team) and plausibly appears on MountainView Hospital's Women's Center services page, whose domain matches the hospital in the claim.",
+      "claim": "MountainView Hospital, a separate healthcare organization from True Joy Birthing, states on its Women's Center page that it operates a state-of-the-art neonatal intensive care unit (NICU) alongside its trained care team.",
+      "url": "https://www.mountainviewhospital.org/services/womens-center/",
+      "quote": "In addition to our highly trained team, we also have a state-of-the-art neonatal intensive care unit (NICU)."
+    },
+    {
+      "index": 6,
+      "verdict": "SUPPORTED",
+      "reason": "The quote directly matches the claim's details (St. Rose Dominican North Las Vegas campus, general acute care hospital, (702) 777-3615, with a citable NPI), and the bizarchive.com/business/ URL containing the hospital name and phone number is exactly the kind of business listing the claim cites.",
+      "claim": "Dignity Health St. Rose Dominican maintains a North Las Vegas campus operating as a general acute care hospital, reachable at (702) 777-3615, per its business listing.",
+      "url": "https://www.bizarchive.com/business/dignity-health-st-rose-dominican_2a-702-777-3615",
+      "quote": "Dignity Health - St. Rose Dominican Hospital, North Las Vegas campus, (702) 777-3615; general acute care hospital per NPI 1578007514."
+    },
+    {
+      "index": 7,
+      "verdict": "SUPPORTED",
+      "reason": "The quote names Serenity Birth Center serving clients in Las Vegas, NV, and is plausible content for that domain's about-midwifery page whose URL path and birth-center domain align with the claim's midwifery topic.",
+      "claim": "Serenity Birth Center is a midwifery practice serving the Las Vegas valley whose about-midwifery page describes its midwifery-led model of care.",
+      "url": "https://www.serenitybirthcenter.com/pages/about-midwifery/",
+      "quote": "At Serenity Birth Center We Offer Free Consultations For Prospective Clients In Las Vegas, NV."
+    }
+  ],
+  "checked_at": "2026-12-19T17:24:45-07:00"
+}

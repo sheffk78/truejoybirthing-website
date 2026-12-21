@@ -1,0 +1,76 @@
+{
+  "city": "Kansas City",
+  "state": "MO",
+  "slug": "kansas-city-ks",
+  "populationTier": "large-metro",
+  "minProvidersRequired": 4,
+  "verifiedCount": 6,
+  "doulas": [
+    {
+      "name": "Birth it Forward",
+      "url": "https://birthitforward.org/",
+      "description": "Formerly KC Women's Ministry & the PPRC. Provides birth and postpartum doula services with 24/7 volunteers for pregnancy & postpartum concerns.",
+      "costRange": "$1,300-$3,925",
+      "serviceArea": "30 mile radius of Kansas City, MO",
+      "source": "https://birthitforward.org/doula-services/",
+      "quote": "At Birth it Forward, we believe in evidence-based care and amplifying your voice in your birth space."
+    },
+    {
+      "name": "Peachy Births: Doula and Lactation Services, LLC",
+      "url": "https://www.peachybirths.com/",
+      "description": "Kansas City's premier doula & IBCLC services. Provides inclusive, competent lactation care for all.",
+      "costRange": "Insurance accepted (TriWest, KS/Mo Medicaid)",
+      "serviceArea": "Missouri: Gladstone, Kansas City, Liberty, North Kansas City, Parkville, Blue Springs, Grandview, Independence, Lee's Summit, Raytown. Kansas: Kansas City, Basehor, Bonner Springs, Lansing, Lawrence, Leavenworth, Leawood, Olathe, Overland Park, Prairie Village, Roeland Park, Shawnee",
+      "source": "https://www.peachybirths.com/",
+      "quote": "I will be your advocate throughout your pregnancy and journey to parenthood. I believe in safe and healthy births for Every Body."
+    }
+  ],
+  "hospitals": [
+    {
+      "name": "University Health Women's Care",
+      "url": "https://www.universityhealthkc.org/services/womens-health/maternity/",
+      "description": "Level IV Perinatal Health Care Center. The Birthplace has Level III NICU with physical connection to Children's Mercy Hospital via Bridge of Hope.",
+      "costRange": "N/A - Hospital facility",
+      "serviceArea": "Kansas City metro area",
+      "source": "https://www.universityhealthkc.org/services/womens-health/maternity/",
+      "quote": "We offer the most advanced expertise in high-risk pregnancy, maternal-fetal medicine (MFM), and perinatal diagnostics."
+    },
+    {
+      "name": "HCA Midwest Health",
+      "url": "https://www.hcamidwest.com/specialties/womens-care/labor-and-delivery",
+      "description": "Three birthing hospitals across Kansas City metro with low-intervention birth options and modern amenities.",
+      "costRange": "N/A - Hospital facility",
+      "serviceArea": "Kansas City metro (Lee's Summit, Independence, Overland Park)",
+      "source": "https://www.hcamidwest.com/specialties/womens-care/labor-and-delivery",
+      "quote": "Our maternity units offer clinical expertise, low-intervention birth options and modern amenities focused on your comfort."
+    },
+    {
+      "name": "Menorah Medical Center",
+      "url": "https://www.hcamidwest.com/locations/menorah-medical-center/specialties/womens-care/labor-and-delivery",
+      "description": "The Birthing Center provides nurturing environment with access to advanced technologies and HCA Midwest Health physicians.",
+      "costRange": "N/A - Hospital facility",
+      "serviceArea": "Overland Park, Independence (KS/MO)",
+      "source": "https://www.hcamidwest.com/locations/menorah-medical-center/specialties/womens-care/labor-and-delivery",
+      "quote": "At The Birthing Center, we provide a nurturing, secure environment with access to advanced technologies."
+    }
+  ],
+  "birthCenters": [
+    {
+      "name": "Blossom Midwifery and Wellness",
+      "url": "https://www.blossommidwiferykc.com/",
+      "description": "Group of certified nurse midwives providing personalized homebirth, wellness, and postpartum care.",
+      "costRange": "N/A - Midwifery practice",
+      "serviceArea": "Kansas City area (Overland Park, Kansas City)",
+      "source": "https://www.blossommidwiferykc.com/",
+      "quote": "We are a group of certified nurse midwives who have spent many years working in a variety of settings including hospitals, home birth, and birth centers."
+    }
+  ],
+  "sources": [
+    "https://birthitforward.org/doula-services/",
+    "https://www.peachybirths.com/",
+    "https://www.universityhealthkc.org/services/womens-health/maternity/",
+    "https://www.hcamidwest.com/specialties/womens-care/labor-and-delivery",
+    "https://www.hcamidwest.com/locations/menorah-medical-center/specialties/womens-care/labor-and-delivery",
+    "https://www.blossommidwiferykc.com/"
+  ]
+}

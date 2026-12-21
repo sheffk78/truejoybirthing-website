@@ -204,7 +204,12 @@ def scaffold_entry(chunks: dict) -> str:
     if sources:
         entry_order.append(("sources", sources))
     body = ",\n".join(
-        f"    {k}: {ts_pretty(v, 2)}" for k, v in entry_order if v is not None
+        # filter(None, ...) drops the None sentinel appended for optional fields
+        # (e.g. midwifeInfo). Without it the unpack below explodes on any city
+        # that has no midwife section — which is most of them.
+        f"    {k}: {ts_pretty(v, 2)}"
+        for k, v in filter(None, entry_order)
+        if v is not None
     )
     return '  "' + ov["slug"] + '": {\n' + body + '\n  }'
 

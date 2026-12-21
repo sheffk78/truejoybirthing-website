@@ -72,7 +72,8 @@ def acquire_worker_lock(timeout: float = 5.0) -> Any:
             time.sleep(0.2)
 
 BASE_FIELDS = ["hero", "og", "support", "hospitals", "doulas", "video", "outreach"]
-STAGE_RANK = {"video_outreach": 0, "verify_deploy": 1, "enrich": 2, "build": 3, "blocked": 4, "complete": 9}
+STAGE_RANK = {"outreach_release": 0, "video": 0, "video_outreach": 0, "human_review_required": 0,
+              "verify_deploy": 1, "enrich": 2, "build": 3, "blocked": 4, "complete": 9}
 
 
 def now_iso() -> str:
@@ -167,8 +168,10 @@ def normalize_stage(row: dict[str, Any]) -> str:
         return "build"
     if not row.get("hospitals") or not row.get("doulas"):
         return "enrich"
-    if not row.get("video") or not row.get("outreach"):
-        return "video_outreach"
+    if not row.get("video"):
+        return "video"
+    if not row.get("outreach"):
+        return "outreach_release"
     return row.get("stage") or "verify_deploy"
 
 

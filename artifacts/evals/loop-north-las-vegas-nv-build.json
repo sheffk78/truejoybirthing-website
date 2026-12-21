@@ -1,0 +1,57 @@
+{
+  "slug": "north-las-vegas-nv",
+  "stage": "build",
+  "attempts": 0,
+  "history": [
+    {
+      "attempt": 1,
+      "at": "2026-12-19T16:10:27-07:00",
+      "evals": {
+        "eval-voice.py": {
+          "exit": 2
+        },
+        "eval-accuracy.py": {
+          "exit": 2
+        }
+      }
+    },
+    {
+      "attempt": 1,
+      "at": "2026-12-19T17:21:43-07:00",
+      "evals": {
+        "eval-voice.py": {
+          "exit": 0
+        },
+        "eval-accuracy.py": {
+          "exit": 2
+        }
+      }
+    },
+    {
+      "attempt": 1,
+      "at": "2026-12-19T17:22:44-07:00",
+      "evals": {
+        "eval-voice.py": {
+          "exit": 0
+        },
+        "eval-accuracy.py": {
+          "exit": 1
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "at": "2026-12-19T17:23:58-07:00",
+      "evals": {
+        "eval-voice.py": {
+          "exit": 0
+        },
+        "eval-accuracy.py": {
+          "exit": 0
+        }
+      }
+    }
+  ],
+  "last_verdict": "approved",
+  "last_input_fingerprint": "e6877fdb24c95704"
+}

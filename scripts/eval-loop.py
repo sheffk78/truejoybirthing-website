@@ -44,7 +44,7 @@ EVAL_PACKS = {
     "enrich": ["eval-accuracy.py"],
 }
 
-STAGE_ALIASES = {"verify": "verify_deploy", "video": "video_outreach"}
+STAGE_ALIASES = {"verify": "verify_deploy", "video_outreach": "video"}
 
 
 def fail(code: int, payload: dict) -> int:

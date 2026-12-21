@@ -86,6 +86,24 @@ STAGE_GATES = {
         "V1",   # No phantom verified badges
     ],
     "verify_deploy": None,  # None = run ALL gates (full preflight)
+    "video": [
+        "G9",   # Support scene is city-specific, not generic
+        "G18",  # YouTube embed returns HTTP 200
+        "G22",  # YouTube thumbnail is branded (1280px custom)
+        "G23",  # YouTube thumbnail uses same hero image as page
+        "G24",  # Support scene is unique to this city
+        "G26",  # Support scene aspect ratio is 16:9
+        "G53",  # Video scene data matches page data
+        "G54",  # Support scene not shared across cities
+        "G55",  # No empty videoId in video-embeds.ts
+        "G56",  # Hospital thumbnails not shared across cities
+        "G60",  # Provider photos exist on disk (NEW Aug 27)
+        "G61",  # No cross-city image contamination (NEW Aug 27)
+        "G63",  # Fullpage scroll screenshot exists (NEW Aug 27)
+    ],
+    "outreach_release": [
+        "G9",   # Support scene is city-specific (page still consistent)
+    ],
     "video_outreach": [
         "G9",   # Support scene is city-specific, not generic
         "G18",  # YouTube embed returns HTTP 200
@@ -108,7 +126,7 @@ def local_integrity_gates(slug: str, stage: str) -> dict:
     """Hard local checks; missing city assets must never be downgraded to SKIP."""
     if stage == "build":
         return _local_build_gates(slug)
-    elif stage == "video_outreach":
+    elif stage in ("video", "video_outreach"):
         return _local_video_outreach_gates(slug)
     return {}
 
@@ -687,14 +705,14 @@ def _local_video_outreach_gates(slug: str) -> dict:
     # Write gate results JSON
     gate_json = {
         "slug": slug,
-        "stage": "video_outreach",
+        "stage": stage,
         "passed": all(r.get("pass", False) for r in results.values()),
         "failures": sum(1 for r in results.values() if not r.get("pass", False)),
         "results": {k: {"pass": v["pass"], "message": v["message"]} for k, v in results.items()},
     }
     gate_dir = Path(PROJECT_DIR) / "artifacts" / "gates"
     gate_dir.mkdir(parents=True, exist_ok=True)
-    with open(gate_dir / f"{slug}-video_outreach.json", "w") as f:
+    with open(gate_dir / f"{slug}-{stage}.json", "w") as f:
         json.dump(gate_json, f, indent=2)
 
     return results
@@ -782,8 +800,8 @@ def parse_preflight_gates(stdout: str) -> dict:
 
 def run_stage_gates(slug: str, stage: str) -> dict:
     """Run only the gates for the specified stage."""
-    # video_outreach uses local integrity checks only (no preflight.ts routing)
-    if stage == "video_outreach":
+    # video uses local integrity checks only (no preflight.ts routing)
+    if stage in ("video", "video_outreach"):
         local_gates = _local_video_outreach_gates(slug)
         all_pass = all(v.get("pass", False) for v in local_gates.values())
         failures = [k for k, v in local_gates.items() if not v.get("pass", False)]
