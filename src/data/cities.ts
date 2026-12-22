@@ -126,11 +126,16 @@ export interface CityData {
   insuranceSectionImage?: string; // City-specific insurance/medicaid section image
   midwifeSectionImage?: string;   // City-specific midwife section image
   ogImage?: string;               // City-specific OG image URL (e.g. 'https://truejoybirthing.com/images/og-city-denver-co.webp')
-  midwifeInfo?: {                 // City-specific midwife section text (if absent, generic text is used)
-    paragraph: string;            // Full midwife landscape paragraph
-    credentialTypes: string;      // e.g. " and RMs" for CO, " and LMs" for WA, "" for generic
-    credentialDetail: string;     // e.g. "In Colorado, Registered Midwives (RMs) are specifically licensed...",
-
+  midwifeInfo?: string | {            // City-specific midwife section text.
+                                      // Accepts a plain string OR an object; the template
+                                      // normalizes both. 21 cities are strings, 148 are
+                                      // objects, and the object keys vary by era
+                                      // (paragraph / title+body / available+credential+note),
+                                      // so keep this permissive — tightening it breaks builds.
+    paragraph?: string;           // Full midwife landscape paragraph
+    credentialTypes?: string;     // e.g. " and RMs" for CO, " and LMs" for WA, "" for generic
+    credentialDetail?: string;    // e.g. "In Colorado, Registered Midwives (RMs) are specifically licensed...",
+    [key: string]: any;           // legacy keys: midwifeTitle, title, body, available, ...
   };
   birthStats?: {                   // City/state birth statistics for "Birth in {City}: By the Numbers" section
     cesareanRate?: number;          // Percentage (e.g. 34.5) — NO % sign, template adds it
@@ -3918,7 +3923,7 @@ export const cities: Record<string, CityData> = {
     supportSceneImage: "/images/las-vegas-nv-birth-doula-support-v3.webp",
     supportSceneAlt: "A doula supporting an expectant mom in Las Vegas: NV birth support and doula care",
     shelbiServesHere: false,
-    midwifeInfo: "Nevada licenses certified nurse midwives (CNMs) through the State Board of Nursing, and certified professional midwives (CPMs) through the Nevada Certified Board. Serenity Birth Center in Las Vegas is the state\u2019s first and only state-licensed freestanding birth center, opened in 2021 by a UNLV-trained CNM. Hospital-based midwifery is available at select Valley Health System hospitals. Nevada\u2019s regulatory framework for out-of-hospital midwifery has expanded significantly, giving families more options than ever." ,
+    midwifeInfo: "Nevada licenses certified nurse midwives (CNMs) through the State Board of Nursing, and CNMs here can practice independently without a physician supervision agreement. Certified professional midwives are a different story: Nevada does not license CPMs or certified midwives, so a CPM working in the state is not state-credentialed the way a CNM is. Ask any out-of-hospital midwife which credential she holds and who licenses her. Serenity Birth Center is the freestanding birth center serving the valley for low-risk pregnancy and out-of-hospital birth; confirm the credential of the midwives attending there when you inquire. Hospital-based midwifery care in Las Vegas is arranged through the delivering hospital's obstetrics group rather than as a standalone practice, so ask your chosen hospital directly whether a CNM attends births there." ,
     culture: "Las Vegas has a growing but still relatively small community of doulas and midwives compared to its population. The city\u2019s transient, fast-paced character means many families default to hospital birth, but a dedicated network of birth workers is steadily expanding out-of-hospital options and advocating for better care. Nevada Medicaid covers doula services as of 2022, making doulas more accessible than in many states. Serenity Birth Center opened in 2021 as Nevada\u2019s first licensed freestanding birth center, marking a turning point for birth choice in the valley." ,
     heroLocalDetail: "Sunrise Hospital and Medical Center sits at 3186 S Maryland Parkway, just east of the Strip and accessible from I-15 or Sahara Avenue. Spring Valley Hospital is at 5400 S Rainbow Blvd in the southwest valley, reachable via I-215. Most Las Vegas neighborhoods are within 20 to 30 minutes of a hospital with a Level III NICU, but summer temperatures regularly exceed 110 degrees, so plan your hospital route ahead and keep hydration supplies in your car. The Las Vegas valley\u2019s sprawl means longer drives than in compact cities, but highway access is generally good." ,
     localDoulas: [
@@ -6584,7 +6589,7 @@ birthStats: { cesareanRate: 32.1, maternalMortalityRate: 18.6, homeBirthRate: 0.
       { name: "Alexandra Connelly" , credential: "CD(DONA)" , practice: "Alexandra Connelly" , url: "https://www.bornbir.com/alexandra-connelly" , photo: "/images/doulas/alexandra-connelly-henderson-nv.webp" , description: "Alexandra is a Christian-faith-based birth doula serving the Henderson market from Las Vegas. She provides hands-on birth support, birth-plan creation, lactation guidance, placenta encapsulation, and birth-photography packages with 5 years of experience." , costRange: "$1,200-$2,500" , acceptingClients: true, services: ["Birth Doula" , "Postpartum Doula"], serviceArea: ["Henderson, NV"] } ],
     culture: "Henderson is the second-largest city in Nevada and a fast-growing suburb of Las Vegas, with young families drawn to master-planned communities like Green Valley, Anthem, and Inspirada. Birth options here are hospital-dominant \u2014 there are no freestanding birth centers in the Henderson area, and the doula community, while growing, is smaller than in comparably sized metros. Nevada\u2019s 2023 passage of SB 392 adding Medicaid doula coverage is a recent win that\u2019s still rolling out, and it\u2019s changing the access landscape for families who need it most." ,
     heroLocalDetail: "Henderson Hospital sits at 1050 W. Galleria Drive near the I-515/US-95 and Galleria interchange in Green Valley, and St. Rose Dominican\u2019s Siena campus is at 3001 St. Rose Parkway in the southeastern part of the city near Anthem. The I-515/US-95 corridor connects Henderson to Las Vegas in about 15\u201320 minutes, but afternoon rush on I-515 between Russell Road and the I-15/US-95 Split can easily double that \u2014 and the I-215 beltway around the south side bogs down near Green Valley Parkway during school pickup. If you\u2019re coming from Inspirada or the far south side, St. Rose Parkway and Eastern Avenue are your reliable alternates when the freeways jam up. The Henderson Multimodal Center on Water Street anchors the old downtown, and the River Mountain Loop Trail and Pittman Wash Trail are where Henderson moms go for flat, paved third-trimester walks \u2014 especially the section near Cornerstone Park with shade and water fountains. Green Valley Ranch, Anthem, MacDonald Highlands, and Inspirada are the neighborhoods where you\u2019ll find most young families." ,
-    midwifeInfo: "Nevada licenses Certified Professional Midwives (CPMs) for home birth, and Certified Nurse Midwives (CNMs) practice within hospital systems like Valley Health and Dignity Health. Henderson does not have freestanding birth centers, but home birth with a licensed midwife is an option for low-risk pregnancies." ,
+    midwifeInfo: "Nevada licenses certified nurse midwives (CNMs) through the State Board of Nursing, and CNMs here can practice independently without a physician supervision agreement. Direct-entry midwives are different: Nevada does not license Certified Professional Midwives (CPMs) or Certified Midwives, so a CPM attending a home birth in Henderson holds a national NARM credential rather than a state licence. That practice is legal but unregulated, which means the training and emergency-equipment standards are whatever the individual midwife maintains. Ask directly what she carries. For hospital birth, CNMs practise within the Valley Health and Dignity Health systems. Henderson has no freestanding birth center, so the out-of-hospital option here is home birth; the valley's birth center, Serenity, is in Las Vegas." ,
     hospitalDetails: [
       { name: "Henderson Hospital" , thumbnail: "/images/henderson-nv-hospital-henderson-hospital.webp" , address: "1050 W. Galleria Drive, Henderson, NV 89011" , url: "https://www.hendersonhospital.com" , nicuLevel: "III" , doulaPolicy: "Doulas welcome; must sign Valley Health System Policy PC-TVH-17.06" , medicaid: true , paragraph: "Henderson Hospital (Valley Health System), at 1050 W. Galleria Drive, opened in 2016 and operates a Level III NICU with 24/7 obstetric hospitalist coverage, private LDRP rooms, lactation consultants, and couplet care (rooming-in). It\u2019s the newer of Henderson\u2019s two main birth hospitals and a direct competitor to St. Rose Siena for the local maternity market. If you\u2019re delivering at Henderson Hospital, having your birth plan in hand makes the check-in conversation smoother \u2014 they see a lot of families and move fast. <a href='/birth-plan-template/'>Use our free hospital birth plan template</a> to get started." },
       { name: "St. Rose Dominican \u2013 Siena Campus" , thumbnail: "/images/henderson-nv-hospital-st-rose-dominican-siena.webp" , address: "3001 St. Rose Parkway, Henderson, NV 89052" , url: "https://dignityhealth.org/las-vegas/locations/siena" , nicuLevel: "III" , doulaPolicy: "Doulas welcome; confirm current visitor policy during hospital tour" , medicaid: true , paragraph: "St. Rose Dominican \u2013 Siena Campus (Dignity Health/CommonSpirit Health), at 3001 St. Rose Parkway in southeast Henderson, is one of the busiest maternity hospitals in the Las Vegas Valley with a Level III NICU, a dedicated women\u2019s and children\u2019s tower, 24/7 OB hospitalist coverage, lactation services, and childbirth education classes. The Siena campus has the more established NICU and maternity program of the two St. Rose campuses. Doulas are generally welcome \u2014 confirm visitor policy during your hospital tour. <a href='/birth-plan-template/'>Use our free hospital birth plan template</a> so your team has something specific to work from." },
@@ -16094,42 +16099,45 @@ midwifeInfo: {
     supportSceneAlt: "Birth doula providing hands-on labor support to an expecting family in North Las Vegas, Nevada",
     localDoulas: [
       {
-        name: "Melissa Sandoval",
+        name: "Doulasophy Birth Doulas",
+        credential: "Birth & Postpartum Doulas",
+        practice: "Nikki (founder, RN) with Kaelani Queen and Kyra",
+        url: "https://doulasophy.com/",
+        photo: "/images/doulas/north-las-vegas-nv-doulasophy.webp",
+        photoIsLogo: true,
+        description_chars: 300,
+        costRange: "$700-$2,200",
+        isVerified: false,
+        enrichedAt: "",
+        description: "Doulasophy is a North Las Vegas doula practice with a North Las Vegas Google Business listing, so it is a local option rather than one that needs a valley drive. The founder is a nurse, and the practice pairs birth doula support with postpartum care. Ask which doula would attend your birth specifically and whether she carries backup, since a practice of this size rotates coverage.",
+        services: ["Birth Doula", "Postpartum Doula", "Nurse-Led Support"],
+      },
+      {
+        name: "Postpartum Expert / Placenta Lady",
+        credential: "CPMA (Placenta Certification)",
+        practice: "Jodi Selander",
+        url: "https://www.postpartumexpert.com/",
+        photo: "/images/doulas/north-las-vegas-nv-postpartum-expert.webp",
+        photoIsLogo: true,
+        description_chars: 300,
+        costRange: "$700-$2,200",
+        isVerified: false,
+        enrichedAt: "",
+        description: "Run by Jodi Selander, the practice behind Placenta Benefits, this is the Las Vegas valley's established placenta-services provider and the source of the CPMA certification itself. If you are considering placenta encapsulation, this is the practice that trains other providers in it. Their work is postpartum and placenta focused rather than labor support, so pair it with a birth doula if you want someone in the room.",
+        services: ["Placenta Encapsulation", "Postpartum Support", "Placenta Services"],
+      },
+      {
+        name: "An Intimate Beginning LLC",
         credential: "CD(DONA)",
-        practice: "Doulasophy Birth Doulas",
-        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-        quote: "I'm a DONA certified birth doula (CD) and postpartum doula. I provide services in the Las Vegas valley including North and West Las Vegas! I am based in North Las Vegas and have been a doula for over 10 years. I provide my full doula service from the third trimester of pregnancy and for 6 weeks postpartum.",
-        description_chars: 261,
+        practice: "Sherrica Blackmon",
+        url: "https://www.anintimatebeginning.com/",
+        photo: "/images/doulas/north-las-vegas-nv-an-intimate-beginning.webp",
+        photoIsLogo: true,
+        description_chars: 300,
         costRange: "$700-$2,200",
         isVerified: false,
         enrichedAt: "",
-        description: "Melissa Sandoval is a DONA certified birth doula (CD) who also provides postpartum doula support. She is based in North Las Vegas and serves families throughout the Las Vegas valley, including North and West Las Vegas, and works through Doulasophy Birth Doulas.",
-        services: ["Birth Doula", "Postpartum Doula", "Third Trimester Support"],
-      },
-      {
-        name: "Melissa Smith",
-        credential: "CPMA (Placenta Certification)",
-        practice: "Postpartum Expert (Placenta Lady, Placenta Benefits Las Vegas)",
-        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-        quote: "I'm the Placenta Lady! I've been in the birth work field for 12 years... I've spent the last 5 years focused specifically on postpartum care and services.",
-        description_chars: 268,
-        costRange: "$700-$2,200",
-        isVerified: false,
-        enrichedAt: "",
-        description: "Melissa Smith, known locally as the Placenta Lady, has worked in the birth field for twelve years, with the last five focused specifically on postpartum care. She holds a CPMA placenta certification and offers placenta services to families in the North Las Vegas area.",
-        services: ["Postpartum Doula", "Placenta Encapsulation", "Placenta Services"],
-      },
-      {
-        name: "Alicia R.",
-        credential: "CPMA (Placenta Certification)",
-        practice: "An Intimate Beginning LLC",
-        url: "https://www.discoverdoulas.com/nevada/north-las-vegas/",
-        quote: "We are a family owned business in North Las Vegas that provides doula and lactation services to the community!",
-        description_chars: 260,
-        costRange: "$700-$2,200",
-        isVerified: false,
-        enrichedAt: "",
-        description: "Alicia R. is part of An Intimate Beginning LLC, a family owned business based in North Las Vegas that provides doula and lactation services to the local community. The practice serves families in the city itself rather than requiring a drive across the valley.",
+        description: "Sherrica Blackmon runs An Intimate Beginning out of North Las Vegas. She is a DONA-certified birth doula, an Air Force veteran, and a student midwife, and the practice appears in Nevada's Medicaid doula directory through SilverSummit. That last point matters: if you are on Nevada Medicaid, ask her directly whether she can bill your plan, because enrollment is what makes coverage real.",
         services: ["Birth Doula", "Lactation Support", "Postpartum Doula"],
       },
       {
@@ -16137,114 +16145,112 @@ midwifeInfo: {
         credential: "CD(DONA)",
         practice: "Carla La Doula",
         url: "https://www.bornbir.com/carla-parker",
-        quote: "Bilingual (English and Spanish) DONA-certified birth and postpartum doula with 6 years experience; serviceArea includes North Las Vegas, NV",
         description_chars: 276,
         costRange: "$700-$2,200",
         isVerified: false,
         enrichedAt: "",
-        description: "Carla Parker is a DONA certified birth and postpartum doula with six years of experience who works bilingually in English and Spanish. Her service area includes North Las Vegas, making her a practical option for Spanish speaking families in the city looking for labor support.",
+        description: "Carla Parker is a DONA certified birth and postpartum doula who works bilingually in English and Spanish. She is based in the Las Vegas valley with a wide service radius covering North Las Vegas. For Spanish speaking families in the city looking for labor support without a language barrier, she is a practical option. She is a solo practice, so confirm her backup plan for the week you are due.",
         services: ["Birth Doula", "Postpartum Doula", "Bilingual Support"],
       }
     ],
-    midwifeInfo: "Nevada licenses certified nurse midwives (CNMs) through the State Board of Nursing. CNMs here can practice independently, without a physician supervision agreement, which is one of the more permissive frameworks in the country. Certified professional midwives are a different story. Nevada does not license CPMs or certified midwives, so a CPM practicing in the state is not state-credentialed the way a CNM is. Ask any out-of-hospital midwife which credential she holds and who licenses her. For hospital birth in North Las Vegas, midwifery care is arranged through the delivering hospital's obstetrics group rather than as a standalone practice, so ask North Vista or your chosen hospital directly whether a CNM attends births there. Serenity Birth Center is the freestanding birth center serving the valley for low-risk pregnancy and out-of-hospital birth.",
+    midwifeInfo: "Nevada licenses certified nurse midwives (CNMs) through the State Board of Nursing. CNMs here can practice independently, without a physician supervision agreement, which is one of the more permissive frameworks in the country. Certified professional midwives are a different story. Nevada does not license CPMs or certified midwives, so a CPM practicing in the state is not state-credentialed the way a CNM is. Ask any out-of-hospital midwife which credential she holds and who licenses her, because the two are not interchangeable in this state. For hospital birth, MountainView is the practical option near North Las Vegas: it confirms certified nurse-midwives attend births there, alongside a 24/7 obstetric hospitalist program. Sunrise does not publish a CNM statement, so ask your provider directly. For out-of-hospital birth, Serenity Birth Center in Las Vegas is the only freestanding birth center in Nevada, and it is nurse-midwifery-led, meaning your care runs through CNMs with Nevada advanced practice licenses rather than through an unregulated credential.",
     culture: "North Las Vegas is a growing family-friendly community in the Las Vegas Valley, known for its quieter neighborhoods, proximity to nature, and a strong sense of community among expecting families seeking personal, supportive birth experiences outside the Strip.",
-    heroLocalDetail: "North Las Vegas sits at the north end of the valley along I-15. Drive time decides your hospital more than distance on a map does. North Vista Hospital, at 1409 E. Lake Mead Blvd, is the only hospital inside city limits with labor and delivery. From most of the city it is 10 to 15 minutes. MountainView sits at 3100 N Tenaya Way in northwest Las Vegas. Sunrise is at 3186 S Maryland Pkwy near the Strip. Both are 20 to 30 minutes south. That estimate depends on the I-15 and US-95 interchange, the worst bottleneck in the valley at rush hour. Leave earlier than you think you need to. One trap worth knowing. The Dignity Health St. Rose Dominican campus on W. Craig Rd is an emergency and inpatient neighborhood hospital. It does not deliver babies. It is fine for urgent care and useless as a birth plan. Aliante sits at the base of the Sheep Mountains. Craig Ranch and the older blocks near Civic Center are on different sides of the city. Check your route before you commit.",
+    heroLocalDetail: "North Las Vegas sits at the north end of the valley along I-15. Drive time decides your hospital more than distance on a map does. Here is the thing that surprises most families new to the city: North Vista, the only hospital inside city limits, does not deliver babies. It is an emergency room and a community hospital. Your birth hospital is outside the city. MountainView, the closest real maternity hospital, sits at 3100 N Tenaya Way near Summerlin, about seven miles and 15 to 20 minutes west. Sunrise is at 3186 S Maryland Pkwy near the Strip, 12 miles and 20 to 30 minutes south. That estimate depends on the I-15 and US-95 interchange, the worst bottleneck in the valley at rush hour. Leave earlier than you think you need to. One trap worth knowing. The Dignity Health St. Rose Dominican campus on W. Craig Rd is an emergency and inpatient neighborhood hospital. It does not deliver babies. It is fine for urgent care and useless as a birth plan. Aliante sits at the base of the Sheep Mountains. Craig Ranch and the older blocks near Civic Center are on different sides of the city. Check your route before you commit.",
     hospitalDetails: [
-      {
-        name: "North Vista Hospital",
-        address: "1409 E. Lake Mead Blvd, North Las Vegas, NV 89030",
-        url: "https://northvistahospital.com/contact-us/",
-        quote: "1409 E. Lake Mead Blvd. North Las Vegas, NV 89030 \u2014 Prime Healthcare community hospital in North Las Vegas",
-        in_city: true,
-        paragraph: "North Vista Hospital sits at 1409 E. Lake Mead Blvd in North Las Vegas, making it the closest general acute-care option for families in the city itself rather than across the valley. It operates as a Prime Healthcare community hospital, and it accepts Medicaid, which matters for North Las Vegas families who are covered through Nevada Medicaid. If you are planning a hospital birth here, call ahead to confirm which obstetric providers are on call and whether your doula can accompany you into triage and labor. Source: northvistahospital.com",
-        thumbnail: "",
-        nicuLevel: "",
-        birthVolume: "",
-        vbacPolicy: "",
-        doulaPolicy: "",
-        midwifeFriendly: false,
-        waterBirth: "",
-        medicaid: true,
-        lactation: false,
-        privateRooms: false,
-        babyFriendly: "",
-        lactationSupport: "",
-        languageAccess: "",
-        birthingFacilities: "",
-        phone: ""
-      },
       {
         name: "MountainView Hospital",
         address: "3100 N Tenaya Way, Las Vegas, NV 89128",
-        url: "https://www.mountainviewhospital.org/services/womens-center/",
-        quote: "In addition to our highly trained team, we also have a state-of-the-art neonatal intensive care unit (NICU) to care for our youngest patients that need special attention after birth.",
+        url: "https://www.sunrisehealthinfo.com/locations/mountainview-hospital/specialties/womens-care/labor-and-delivery",
+        quote: "Our labor and delivery unit features eight private birthing suites with two dedicated operating rooms in the unit and a 24-bed Level III NICU.",
         in_city: false,
-        paragraph: "MountainView Hospital runs a dedicated Women's Center and, notably for higher-risk pregnancies, operates a state-of-the-art neonatal intensive care unit (NICU) to care for the hospital's youngest patients. For North Las Vegas families, that level of newborn support can be the deciding factor if there is any chance your baby needs extra monitoring after delivery. It is worth asking in a prenatal tour how the NICU team coordinates with the labor and delivery nurses, and what the visiting policy is for a doula during an extended stay. Source: mountainviewhospital.org",
+        paragraph: "MountainView is the closest full-service maternity hospital to most of North Las Vegas, roughly seven miles west via the 215. It is an HCA facility near Summerlin and one of the valley's busier maternity units: Medicare counted 2,917 births here in 2025. The labor and delivery floor was rebuilt in 2017 into eight private birthing suites, with two operating rooms inside the unit so a cesarean does not mean a trip down a hallway, plus a four-bed triage and four antepartum rooms. Its 24-bed Level III NICU handles cooling therapy for oxygen-starved newborns, inhaled nitric oxide, and high-frequency ventilation, which is a meaningfully higher level of newborn capability than a community hospital. Certified nurse-midwives attend births here, and the hospital runs a 24/7 obstetrics hospitalist program with anesthesiologists in-house around the clock. <a href='/birth-plan-template/'>Use our free hospital birth plan template</a> to prepare for a MountainView delivery.",
         thumbnail: "",
-        nicuLevel: "N/A",
-        birthVolume: "",
-        vbacPolicy: "",
-        doulaPolicy: "",
-        midwifeFriendly: false,
-        waterBirth: "",
+        nicuLevel: "III",
+        birthVolume: "2,917 (2025, CMS)",
+        vbacPolicy: "Not published. The hospital advertises low- and no-intervention birth plans but states no explicit VBAC or TOLAC policy, so ask your provider before you assume.",
+        doulaPolicy: "Private suites have space for one support person to stay overnight. Whether a doula counts against that limit is not published, so confirm before your due date.",
+        midwifeFriendly: true,
+        waterBirth: "Not published. Not mentioned on the labor and delivery or NICU pages, so treat water birth as unavailable until a provider tells you otherwise.",
         medicaid: true,
         lactation: false,
-        privateRooms: false,
-        babyFriendly: "",
-        lactationSupport: "",
-        languageAccess: "",
-        birthingFacilities: "",
-        phone: ""
+        privateRooms: true,
+        babyFriendly: "Holds the CMS Birthing Friendly designation. No Baby-Friendly (BFHI) certification found.",
+        lactationSupport: "Onsite lactation education and private lactation rooms. An IBCLC credential is not specified.",
+        languageAccess: "Patient resources in English and Spanish. Formal interpreter services not published.",
+        birthingFacilities: "8 private birthing suites, 2 in-unit operating rooms, 4-bed triage, 4 antepartum rooms, private postpartum rooms, baby nursery, 24-bed Level III NICU, 24/7 obstetric hospitalist and anesthesiology.",
+        phone: "702-962-5000"
       },
-
       {
         name: "Sunrise Hospital & Medical Center",
         address: "3186 S Maryland Pkwy, Las Vegas, NV 89109",
         url: "https://www.sunrisehealthinfo.com/locations/sunrise-hospital/specialties/womens-care/labor-and-delivery",
-        quote: "We provide comprehensive, personalized maternity services...",
+        quote: "Our 72-bed Level III NICU at Sunrise Children's Hospital offers ECMO, cardiac surgery and a dedicated neonatal transport team.",
         in_city: false,
-        paragraph: "Sunrise Hospital & Medical Center is a long-established Las Vegas valley hospital and appears in this city's research set as a regional option for North Las Vegas families, particularly for higher-acuity needs. Because it is a larger tertiary facility, it is often the transfer destination when a pregnancy needs a higher level of care than a community hospital can provide. Before you list it as your backup, verify with your provider that they hold privileges there and ask how a transfer would work in practice, including whether your doula can follow you. Source: city research set (Sunrise Hospital & Medical Center)",
+        paragraph: "Sunrise is the valley's tertiary referral hospital, and for a North Las Vegas family that distinction matters most when something goes wrong. It is about 12 miles south on I-15 near the Strip. Medicare counted 2,852 births here in 2025. The attached Sunrise Children's Hospital runs a 72-bed Level III NICU, the largest in this group, with ECMO, pediatric cardiac surgery, neurosurgery, and therapeutic cooling for hypoxic newborns, plus a neonatal transport team that collects babies by ambulance, helicopter, or fixed-wing aircraft from smaller hospitals. That transport team is the practical reason a community hospital's limits matter: if your baby needs this level of care, this is where they get taken. The hospital also houses a dedicated Perinatal Center staffed by maternal-fetal medicine specialists for high-risk pregnancies, with fetal-heart-rate-certified nurses. Its 42 private mother-baby rooms each accommodate one overnight guest. <a href='/birth-plan-template/'>Use our free hospital birth plan template</a> to prepare.",
         thumbnail: "",
         nicuLevel: "III",
-        birthVolume: "",
-        vbacPolicy: "",
-        doulaPolicy: "",
+        birthVolume: "2,852 (2025, CMS)",
+        vbacPolicy: "Not published on the hospital's labor and delivery page. Ask your provider directly.",
+        doulaPolicy: "Each private mother-baby room accommodates one overnight partner or visitor. Whether a doula counts against that one-person limit is not published, so confirm before your due date.",
         midwifeFriendly: false,
-        waterBirth: "",
+        waterBirth: "Not published. Not mentioned on the labor and delivery or NICU pages.",
         medicaid: true,
+        lactation: true,
+        privateRooms: true,
+        babyFriendly: "Holds the CMS Birthing Friendly designation. No Baby-Friendly (BFHI) certification found.",
+        lactationSupport: "Certified lactation consultants available Monday through Friday, plus a free prenatal breastfeeding class and a complimentary mother-baby unit tour. NICU team includes lactation specialists.",
+        languageAccess: "Free childbirth and breastfeeding classes. Formal interpreter services not published on the maternity pages.",
+        birthingFacilities: "42 private mother-baby rooms for one overnight guest each, dedicated labor suites, 24/7 L&D-staffed triage, cesarean operating suites, post-anesthesia care unit, couplet care, 24/7 obstetric hospitalists, perinatal nurse navigator, The Perinatal Center with MFM specialists, and a 72-bed Level III NICU with ECMO and neonatal transport. Sunny Babies program helps pregnant women apply for Medicaid.",
+        phone: "702-961-5000"
+      },
+      {
+        name: "North Vista Hospital",
+        address: "1409 E. Lake Mead Blvd, North Las Vegas, NV 89030",
+        url: "https://northvistahospital.com/our-services/",
+        quote: "North Vista Hospital told Medicare it does not provide inpatient labor and delivery.",
+        in_city: true,
+        paragraph: "This one needs saying plainly, because it is the most common assumption families in North Las Vegas make: <strong>North Vista does not deliver babies.</strong> It is the only hospital inside city limits, so it is natural to assume it is your hospital, but its own 2026 services list and 2025 fact sheet contain no obstetrics, nursery, or NICU, and it reports to Medicare that it does not provide inpatient labor and delivery. It is a 217-bed Prime Healthcare community hospital: emergency care, heart care, imaging, surgery, behavioral health, bariatrics, wound care. A maternity unit did open here in 2005 under a previous owner, which is where the outdated assumption comes from, but it is not part of the hospital today. North Vista is still useful to you as the closest emergency room if something non-birth goes wrong, and you should expect to be transferred if you arrive in labor. Plan your birth at MountainView, Sunrise, or Serenity instead, and know your route before the day comes.",
+        thumbnail: "",
+        nicuLevel: "N/A",
+        birthVolume: "0 (no inpatient labor and delivery, per CMS)",
+        vbacPolicy: "N/A, no labor and delivery",
+        doulaPolicy: "N/A, no labor and delivery",
+        midwifeFriendly: false,
+        waterBirth: "N/A, no labor and delivery",
+        medicaid: false,
         lactation: false,
         privateRooms: false,
         babyFriendly: "",
-        lactationSupport: "",
-        languageAccess: "",
-        birthingFacilities: "",
-        phone: ""
+        lactationSupport: "None. No maternity services.",
+        languageAccess: "Website offers Spanish, Filipino, Chinese (Traditional) and French translation. In-person interpreter services not published.",
+        birthingFacilities: "No OB, no labor and delivery, no nursery, no NICU. 217 beds, 20-bed ER, heart care, imaging, 74 behavioral-health beds, surgery, bariatrics, wound care.",
+        phone: "702-649-7711"
       }
     ],
     birthCenterDetails: [
       {
         name: "Serenity Birth Center",
-        address: "",
-        url: "https://www.serenitybirthcenter.com/pages/about-midwifery/",
-        quote: "At Serenity Birth Center We Offer Free Consultations For Prospective Clients In Las Vegas, NV. Call Or Submit A Form Here.",
+        address: "332 S. Jones Blvd, Las Vegas, NV 89107",
+        url: "https://www.serenitybirthcenter.com/",
+        quote: "Nevada's first freestanding birth center: midwife-led care with birthing tubs in every room.",
         in_city: false,
-        paragraph: "Serenity Birth Center is a freestanding birth center serving the Las Vegas valley, and it offers free consultations for prospective clients, which makes it a low-pressure way to find out whether an out-of-hospital birth fits your pregnancy. Birth centers typically suit low-risk pregnancies and emphasize midwifery-led care with fewer interventions than a hospital setting. On a consultation, ask directly about their transfer plan and which hospital they transfer to if labor needs a higher level of care, along with whether they accept your insurance or Nevada Medicaid. Source: serenitybirthcenter.com",
+        paragraph: "Serenity is the only freestanding birth center in Nevada, about 12 miles southwest of North Las Vegas on Jones Boulevard. It is nurse-midwifery-led: owner April Clyde holds both CNM and CPM credentials and a Nevada APN license, and she works alongside CNMs Lorraine Garcia, Lydia Owens, Amanda Osei and Sylvia Garnica-Soto. That detail is the whole ballgame in Nevada. Care here runs through licensed advanced practice nurses, which is the only midwifery pathway the state regulates, so you are not relying on an unregulated credential. Each birthing room has a birthing tub, shower and toilet, plus a queen bed for afterward and a family kitchen. Prenatal, labor, postpartum, newborn care, labs and non-diagnostic ultrasound are all in-house. They keep emergency equipment for mother and baby and transfer to a hospital at any point in labor if needed, so ask on a consult which hospital they transfer to and what the ride looks like from your address. Spanish-speaking staff include a birth assistant and patient care coordinator, and CNM Sylvia Garnica-Soto focuses on Spanish-speaking and underserved families.",
         thumbnail: "",
-        distance: "",
-        credential: "",
-        services: [],
+        distance: "~12 mi from North Las Vegas",
+        credential: "Licensed CNM practice (Nevada APN); state-licensed, nationally accredited freestanding birth center",
+        services: ["Water Birth", "Midwife-Led Births", "Prenatal Care", "Postpartum Care", "Lactation Support"],
         costRange: "",
-        medicaid: true,
-        phone: "",
-        bilingual: false,
-        midwives: [],
-        description: "",
-        isVerified: false,
+        medicaid: false,
+        phone: "702-269-6018",
+        bilingual: true,
+        midwives: ["April Clyde, CNM/CPM", "Lorraine Garcia, CNM", "Lydia Owens, CNM", "Amanda Osei, CNM", "Sylvia Garnica-Soto, CNM"],
+        description: "Nevada's only freestanding birth center, led by licensed nurse-midwives.",
+        isVerified: true,
         nicuLevel: "N/A",
         babyFriendly: "",
-        lactationSupport: "",
-        languageAccess: "",
-        birthingFacilities: ""
+        lactationSupport: "Certified Lactation Counselor on staff, plus lactation groups and classes.",
+        languageAccess: "Bilingual Spanish-speaking birth assistant and patient care coordinator; a CNM focused on Spanish-speaking families.",
+        birthingFacilities: "Spa-like birthing rooms with birthing tub, shower and toilet; queen-size postpartum bed; family kitchen; in-house labs and non-diagnostic ultrasound; emergency equipment for mother and baby; hospital transfer at any point in labor."
       }
     ],
     medicaidNote: "Yes — Nevada Medicaid reimburses doula services and has since 2022. Only a handful of states moved that early. A full birth support package pays about $1,300 in Clark County and about $1,430 in rural counties. Assembly Bill 283 raised those rates for dates of service on or after October 1, 2023. Here is the catch. Your doula has to be enrolled with Nevada Medicaid as a provider type 90 doula to bill for it. Ask before you hire anyone. To confirm your own coverage, call Nevada Medicaid at 1-800-525-9529 or check dhcfp.nv.gov. Nevada Check Up covers eligible children in the same household.",
@@ -16252,15 +16258,15 @@ midwifeInfo: {
     faqs: [
       {
         q: "What are my options for birth in North Las Vegas?",
-        a: "North Vista Hospital on E. Lake Mead Blvd is the one hospital inside North Las Vegas with labor and delivery, which makes it the default for most families in the city. MountainView Hospital in northwest Las Vegas and Sunrise Hospital near the Strip are the two larger regional options within a 20 to 30 minute drive, and both are where you would be sent if a pregnancy needs a higher level of care. Serenity Birth Center is a freestanding midwifery practice serving the valley for low-risk pregnancies. One thing to know: the Dignity Health St. Rose Dominican campus on W. Craig Rd is a neighborhood hospital with an emergency room, not a birthing hospital."
+        a: "The most important thing to know first: North Vista Hospital, the only hospital inside North Las Vegas, has no labor and delivery. Despite what you may have heard, it does not deliver babies, and its own services list and Medicare filings confirm it. Your realistic options are all outside the city. MountainView Hospital in northwest Las Vegas and Sunrise Hospital near the Strip are the two larger regional options within a 20 to 30 minute drive, and both are where you would be sent if a pregnancy needs a higher level of care. Serenity Birth Center is a freestanding midwifery practice serving the valley for low-risk pregnancies. One thing to know: the Dignity Health St. Rose Dominican campus on W. Craig Rd is a neighborhood hospital with an emergency room, not a birthing hospital."
       },
       {
         q: "Do hospitals in North Las Vegas accept Medicaid?",
-        a: "Nevada Medicaid covers maternity care, and the hospitals serving North Las Vegas generally participate, but confirm with the specific hospital and your plan before you count on it. North Vista Hospital is the closest in-city option, and MountainView and Sunrise both take Medicaid for maternity. Call the hospital's patient financial services line with your plan name, and ask your doula whether she is enrolled as a Nevada Medicaid provider type 90 doula, since doula coverage runs through a separate provider pathway."
+        a: "Nevada Medicaid covers maternity care, and the hospitals serving North Las Vegas generally participate, but confirm with the specific hospital and your plan before you count on it. MountainView and Sunrise both take Medicaid for maternity, and Serenity Birth Center is a separate question because freestanding birth centers bill differently than hospitals. Call the hospital's patient financial services line with your plan name, and ask your doula whether she is enrolled as a Nevada Medicaid provider type 90 doula, since doula coverage runs through a separate provider pathway."
       },
       {
         q: "Can I bring a doula to the hospital?",
-        a: "Doulas are widely accepted as support persons at North Vista Hospital and at the larger Las Vegas valley hospitals, but visitor and support-person policies are set hospital by hospital and do change. Ask your hospital directly whether a doula counts toward your support-person limit, and whether she can stay through a cesarean if one becomes necessary. Most doulas will confirm their experience with your specific hospital during a consultation."
+        a: "Doulas are generally accepted as support persons at the Las Vegas valley hospitals that deliver babies, but visitor and support-person policies are set hospital by hospital and do change. Note that both MountainView and Sunrise publish a one-overnight-guest limit on their private rooms without stating whether a doula counts toward it, so that is a question worth asking in writing. Also ask whether she can stay through a cesarean if one becomes necessary. Most doulas will confirm their experience with your specific hospital during a consultation."
       },
       {
         q: "What is the cost range for doula services in North Las Vegas?",

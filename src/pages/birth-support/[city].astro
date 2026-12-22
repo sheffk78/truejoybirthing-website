@@ -80,6 +80,41 @@ const {
   providerReviewSection,
 }: CityData = data;
 
+// ── midwifeInfo shape normalizer ──────────────────────────────────────────
+// cities.ts stores midwifeInfo three ways:
+//   1. a plain string            (21 cities — incl. las-vegas-nv, henderson-nv, north-las-vegas-nv)
+//   2. { paragraph, credentialTypes?, credentialDetail? }   (most cities)
+//   3. legacy { title, body } or { available, credential, note }
+// The template used to read only `.paragraph`, so shapes 1 and 3 silently fell
+// through to the generic fallback paragraph — 21+ cities of authored content
+// was never displayed. Normalize all three here.
+const midwifeTitle: string =
+  (midwifeInfo && typeof midwifeInfo === 'object'
+    ? ((midwifeInfo.midwifeTitle as string) || (midwifeInfo.title as string) || '')
+    : '');
+
+const midwifeParagraph: string =
+  typeof midwifeInfo === 'string'
+    ? midwifeInfo
+    : (midwifeInfo && typeof midwifeInfo === 'object'
+        ? ((midwifeInfo.paragraph as string)
+            || (midwifeInfo.body as string)
+            || (midwifeInfo.note as string)
+            || '')
+        : '');
+
+const midwifeCredentialDetail: string =
+  (midwifeInfo && typeof midwifeInfo === 'object'
+    ? ((midwifeInfo.credentialDetail as string) || '')
+    : '');
+
+// Legacy { available, credential } shape (a few cities) — surface as a credential line.
+const midwifeCredentialLine: string =
+  (midwifeInfo && typeof midwifeInfo === 'object'
+    && midwifeInfo.credential && typeof midwifeInfo.credential === 'string'
+    ? midwifeInfo.credential
+    : '');
+
 // ─── Live "being worked on" state for this city ────────────────────────
 // Only set when the automated pipeline has this city open right now.
 // A finished page (stage 'complete') or a city that is not in the map
@@ -1385,8 +1420,8 @@ const schema = {
               </div>
             ) : (
               <div class="bg-white border border-tjb-lavender-200/50 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-5 items-start" itemscope itemtype="https://schema.org/Hospital">
-                <div class="w-full sm:w-[140px] aspect-[4/3] bg-tjb-cream rounded-lg flex-shrink-0 flex items-center justify-center">
-                  <span class="text-tjb-gray/40 text-xs font-medium text-center leading-tight px-2">Photo<br/>coming soon</span>
+                <div class="w-full sm:w-[140px] aspect-[4/3] bg-tjb-lavender-50 rounded-lg flex-shrink-0 flex items-center justify-center border border-tjb-lavender-100">
+                  <span class="text-3xl font-semibold text-tjb-lavender-600/70" style="font-family: 'Cormorant Garamond', Georgia, serif;" aria-hidden="true">{h.name.replace(/^(The )/, '').split(/\s+/).filter((w) => !/^(hospital|medical|center|&|and|birth)$/i.test(w)).slice(0, 2).map((w) => w[0]).join('')}</span>
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 mb-1">
@@ -1418,6 +1453,10 @@ const schema = {
                       {h.doulaPolicy && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Doulas:</span> {h.doulaPolicy}</p>}
                       {h.waterBirth && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Water birth:</span> {h.waterBirth}</p>}
                       {h.birthVolume && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Births/year:</span> {h.birthVolume}</p>}
+                      {h.lactationSupport && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Lactation:</span> {h.lactationSupport}</p>}
+                      {h.languageAccess && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Language access:</span> {h.languageAccess}</p>}
+                      {h.birthingFacilities && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">On the unit:</span> {h.birthingFacilities}</p>}
+                      {h.phone && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Phone:</span> <a href={`tel:${h.phone.replace(/[^0-9+]/g, '')}`} class="text-tjb-lavender-600 hover:underline">{h.phone}</a></p>}
                     </div>
                   )}
                 </div>
@@ -1447,8 +1486,8 @@ const schema = {
                     loading="lazy"
                   />
                 ) : (
-                  <div class="w-full sm:w-[140px] aspect-[4/3] bg-tjb-cream rounded-lg flex-shrink-0 flex items-center justify-center">
-                    <span class="text-tjb-gray/40 text-xs font-medium text-center leading-tight px-2">Photo<br/>coming soon</span>
+                  <div class="w-full sm:w-[140px] aspect-[4/3] bg-tjb-rose-50 rounded-lg flex-shrink-0 flex items-center justify-center border border-tjb-rose-100">
+                    <span class="text-3xl font-semibold text-tjb-rose-400/80" style="font-family: 'Cormorant Garamond', Georgia, serif;" aria-hidden="true">{bc.name.replace(/^(The )/, '').split(/\s+/).filter((w) => !/^(hospital|medical|center|&|and|birth)$/i.test(w)).slice(0, 2).map((w) => w[0]).join('')}</span>
                   </div>
                 )}
                 <div class="min-w-0">
@@ -1476,6 +1515,15 @@ const schema = {
                   </div>
                   <p set:html={bc.paragraph} />
                   {bc.costRange && <p class="text-sm text-tjb-charcoal font-medium mt-2">{bc.costRange}</p>}
+                  {(bc.lactationSupport || bc.languageAccess || bc.birthingFacilities || bc.phone || (bc.midwives && bc.midwives.length > 0)) && (
+                    <div class="mt-3 pt-3 border-t border-tjb-rose-100 space-y-1">
+                      {bc.midwives && bc.midwives.length > 0 && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Midwives on staff:</span> {bc.midwives.join(', ')}</p>}
+                      {bc.lactationSupport && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Lactation:</span> {bc.lactationSupport}</p>}
+                      {bc.languageAccess && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Language access:</span> {bc.languageAccess}</p>}
+                      {bc.birthingFacilities && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Rooms and care:</span> {bc.birthingFacilities}</p>}
+                      {bc.phone && <p class="text-xs text-tjb-gray"><span class="font-semibold text-tjb-charcoal">Phone:</span> <a href={`tel:${bc.phone.replace(/[^0-9+]/g, '')}`} class="text-tjb-rose-600 hover:underline">{bc.phone}</a></p>}
+                    </div>
+                  )}
                 </div>
               </div>
             )
@@ -1679,10 +1727,12 @@ const schema = {
       <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
         <div class="md:w-[58%] prose">
           <h2 class="font-bold text-tjb-charcoal" style="font-size: clamp(1.5rem, 2.5vw, 1.875rem); font-family: 'Cormorant Garamond', Georgia, serif;">What About a Midwife in {city}?</h2>
-          {midwifeInfo && midwifeInfo.paragraph ? (
+          {midwifeTitle && <p class="text-sm font-semibold text-tjb-charcoal">{midwifeTitle}</p>}
+          {midwifeParagraph ? (
             <>
-              <p>{midwifeInfo.paragraph}</p>
-              {midwifeInfo.credentialDetail && <p>{midwifeInfo.credentialDetail}</p>}
+              <p>{midwifeParagraph}</p>
+              {midwifeCredentialDetail && <p>{midwifeCredentialDetail}</p>}
+              {midwifeCredentialLine && <p>{midwifeCredentialLine}</p>}
             </>
           ) : (
             <p>If you're considering a midwife, you're in good company. More {city} moms are choosing midwifery care each year. Here's what to know:</p>

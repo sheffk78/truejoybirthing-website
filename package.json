@@ -39,6 +39,7 @@
     "astro-icon": "^1.2.0",
     "node-html-parser": "^7.1.0",
     "playwright": "^1.62.1",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   }
 }
