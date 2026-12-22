@@ -16187,7 +16187,7 @@ midwifeInfo: {
         quote: "Our 72-bed Level III NICU at Sunrise Children's Hospital offers ECMO, cardiac surgery and a dedicated neonatal transport team.",
         in_city: false,
         paragraph: "Sunrise is the valley's tertiary referral hospital, and for a North Las Vegas family that distinction matters most when something goes wrong. It is about 12 miles south on I-15 near the Strip. Medicare counted 2,852 births here in 2025. The attached Sunrise Children's Hospital runs a 72-bed Level III NICU, the largest in this group, with ECMO, pediatric cardiac surgery, neurosurgery, and therapeutic cooling for hypoxic newborns, plus a neonatal transport team that collects babies by ambulance, helicopter, or fixed-wing aircraft from smaller hospitals. That transport team is the practical reason a community hospital's limits matter: if your baby needs this level of care, this is where they get taken. The hospital also houses a dedicated Perinatal Center staffed by maternal-fetal medicine specialists for high-risk pregnancies, with fetal-heart-rate-certified nurses. Its 42 private mother-baby rooms each accommodate one overnight guest. <a href='/birth-plan-template/'>Use our free hospital birth plan template</a> to prepare.",
-        thumbnail: "/images/north-las-vegas-nv-hospital-sunrise.webp",
+        thumbnail: "/images/north-las-vegas-nv-hospital-sunrise-photo.webp",
         nicuLevel: "III",
         birthVolume: "2,852 (2025, CMS)",
         vbacPolicy: "Not published on the hospital's labor and delivery page. Ask your provider directly.",
