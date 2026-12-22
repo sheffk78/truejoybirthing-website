@@ -3,7 +3,7 @@
   "stage": "build",
   "mode": "stage_emission",
   "exit_code": 0,
-  "passed": 21,
+  "passed": 24,
   "failed": 0,
   "skipped": 0,
   "results": {
@@ -90,6 +90,18 @@
     "G69": {
       "status": "PASS",
       "detail": "G69: hero is webp-only (both webp candidates exist; no avif \u2014 template skips avif source)"
+    },
+    "LOCAL_EVAL_SLOP": {
+      "status": "PASS",
+      "detail": "no slop patterns (0 warn-tier)"
+    },
+    "LOCAL_IMAGE_URL_IMMUTABILITY": {
+      "status": "PASS",
+      "detail": "north-las-vegas-nv"
+    },
+    "HANDOFF_IMAGE_CONTRACT": {
+      "status": "PASS",
+      "detail": "\u2705 north-las-vegas-nv: handoff image contract met (5 assets verified)"
     }
   }
 }

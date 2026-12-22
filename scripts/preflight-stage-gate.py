@@ -190,6 +190,42 @@ def _local_build_gates(slug: str) -> dict:
             results["LOCAL_EVAL_SLOP"] = {"status": "PASS", "detail": f"no slop patterns ({nw} warn-tier)"}
     except Exception as e:
         results["LOCAL_EVAL_SLOP"] = {"status": "FAIL", "detail": f"slop gate crashed (fail-closed): {e}"}
+    # LOCAL_IMAGE_URL_IMMUTABILITY (2026-12-22, north-las-vegas-nv cache incident)
+    # "Changed bytes must change the URL." /images/* is served with a 1-year
+    # cache under stable hand-written filenames, so overwriting a file in place
+    # is invisible to browser + edge caches: the deploy succeeds, the HTML is
+    # right, and the OLD image keeps showing. That cost four deploy cycles on
+    # 2026-12-21 and two false "it's live" reports. This gate makes renaming
+    # mandatory instead of remembered. Design reviewed by Astra 6.3
+    # (SYSTEM/reports/2026-12-22-tjb-deploy-cache-review/astra-verdict.md),
+    # which rated the build-time invariant the strongest available fix.
+    try:
+        gr = subprocess.run(
+            ["python3", str(Path(__file__).resolve().parent / "asset-manifest-guard.py"),
+             "check", slug],
+            capture_output=True, text=True, timeout=120,
+        )
+        detail = (gr.stdout or gr.stderr).strip()
+        if gr.returncode == 0:
+            last = [ln.strip() for ln in detail.splitlines() if ln.strip()]
+            results["LOCAL_IMAGE_URL_IMMUTABILITY"] = {
+                "status": "PASS",
+                "detail": last[0].lstrip("[").split("]")[0] if last else "images unchanged or new",
+            }
+        elif gr.returncode == 2:
+            results["LOCAL_IMAGE_URL_IMMUTABILITY"] = {
+                "status": "FAIL",
+                "detail": f"guard could not evaluate (fail-closed): {detail[:300]}",
+            }
+        else:
+            results["LOCAL_IMAGE_URL_IMMUTABILITY"] = {
+                "status": "FAIL",
+                "detail": detail[:800] or f"asset-manifest-guard exited {gr.returncode}",
+            }
+    except Exception as e:
+        results["LOCAL_IMAGE_URL_IMMUTABILITY"] = {
+            "status": "FAIL", "detail": f"image URL immutability guard crashed (fail-closed): {e}"}
+
     if "handoff_gates" in locals():
         results.update(handoff_gates)  # contract gate always reported, any status
     return results
@@ -921,10 +957,27 @@ def run_stage_gates(slug: str, stage: str) -> dict:
         else:
             skipped += 1
 
+    # 2026-12-22: local integrity gates (LOCAL_EVAL_SLOP, LOCAL_IMAGE_URL_IMMUTABILITY,
+    # HANDOFF_IMAGE_CONTRACT, …) previously appeared ONLY when they failed — on pass
+    # they were neither counted nor printed, so a green run gave no evidence they
+    # ran at all. That is the same "invisible when healthy" blindness this harness
+    # exists to remove. Merge them in so every local gate is always reported.
+    for gate_id, gr in all_local.items():
+        if gate_id in stage_results:
+            continue  # preflight already emitted this ID; don't double-count
+        stage_results[gate_id] = gr
+        st = gr.get("status", "FAIL")
+        if st == "PASS":
+            passed += 1
+        elif st == "FAIL":
+            failed += 1
+        else:
+            skipped += 1
+
     # Report both what preflight emitted (real gates that ran) and the
     # informational target so a dropped gate does not vanish silently.
     print(f"\n{'='*60}")
-    print(f"Stage: {stage} | Emitted: {len(all_gates)} | PASS: {passed} | FAIL: {failed} | SKIP: {skipped}")
+    print(f"Stage: {stage} | Emitted: {len(stage_results)} ({len(all_gates)} preflight + {len(stage_results) - len(all_gates)} local) | PASS: {passed} | FAIL: {failed} | SKIP: {skipped}")
     print(f"{'='*60}")
     for gate_id, gr in stage_results.items():
         status = gr.get("status", "FAIL")
